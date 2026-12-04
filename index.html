@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitTrack 78" />
   <meta name="theme-color" content="#020617" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <title>FitTrack 78 專屬減脂中心</title>
 
   <!-- Tailwind CSS CDN -->
@@ -54,34 +57,29 @@
                 <span id="header-week-label">第 1 週課表</span>
               </button>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">22歲 · 179.8cm · 護腰防復胖科學計畫</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">22歲 · 179.8cm · 84.5→78.0kg 護腰減脂儀表板</p>
           </div>
         </div>
 
         <!-- 右側功能按鈕：深淺主題切換 + 備份/設定 -->
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-theme-toggle" type="button" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
-            <!-- Sun Icon (shown in dark mode) -->
-            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <!-- Moon Icon (shown in light mode) -->
-            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
           <button id="btn-open-backup" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition text-xs font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+            <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0" title="AI API 狀態"></span>
             <span>備份/設定</span>
           </button>
         </div>
       </div>
 
-      <!-- 桌面版頂部 4 分頁導覽列 (Desktop Top Tabs) -->
+      <!-- 桌面版頂部 4 分頁導覽列 -->
       <nav aria-label="桌面版主導覽" class="hidden md:grid grid-cols-4 gap-2 pb-3 pt-1">
         <button type="button" data-tab="coach" class="desktop-tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -92,15 +90,15 @@
 
         <button type="button" data-tab="nutrition" class="desktop-tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
-          <span>熱量飲食</span>
+          <span>熱量飲食 & AI拍照</span>
         </button>
 
         <button type="button" data-tab="progress" class="desktop-tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <span>體重體態</span>
         </button>
@@ -109,13 +107,13 @@
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span>本週課表</span>
+          <span>週課表庫</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- 手機版底部固定導覽列 (Mobile Bottom Navigation Bar) -->
+  <!-- 手機版底部固定導覽列 -->
   <nav aria-label="手機版底部導覽" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
     <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
       <button type="button" data-tab="coach" class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold transition">
@@ -127,15 +125,15 @@
 
       <button type="button" data-tab="nutrition" class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
         <span>熱量飲食</span>
       </button>
 
       <button type="button" data-tab="progress" class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
         <span>體重體態</span>
       </button>
@@ -144,7 +142,7 @@
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <span>本週課表</span>
+        <span>週課表庫</span>
       </button>
     </div>
   </nav>
@@ -157,7 +155,7 @@
     <!-- ========================================================= -->
     <section id="tab-coach" class="tab-panel space-y-6">
 
-      <!-- 體重目標進度卡 -->
+      <!-- 體重目標進度卡 (84.5 kg -> 78.0 kg) -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
@@ -166,7 +164,7 @@
           </div>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold self-start sm:self-auto">
             <span>⏱️ 預計剩餘：</span>
-            <span id="coach-weeks-left" class="font-black text-amber-600 dark:text-amber-400">-- 週</span>
+            <span id="coach-weeks-left" class="font-black text-amber-600 dark:text-amber-400">10.0 週</span>
             <span id="coach-eta-date" class="text-xs opacity-80"></span>
           </div>
         </div>
@@ -178,9 +176,9 @@
             <p class="text-xs text-slate-400 mt-1">計畫啟動基準</p>
           </div>
 
-          <div class="bg-emerald-50/60 dark:bg-slate-950/70 border border-emerald-500/40 rounded-2xl p-4 relative overflow-hidden">
+          <div class="bg-emerald-50/60 dark:bg-slate-950/70 border border-emerald-500/40 rounded-2xl p-4">
             <p class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">目前最新體重</p>
-            <p id="coach-current-weight" class="text-2xl sm:text-3xl font-black mt-1">-- <span class="text-sm font-normal text-slate-400">kg</span></p>
+            <p id="coach-current-weight" class="text-2xl sm:text-3xl font-black mt-1">84.5 <span class="text-sm font-normal text-slate-400">kg</span></p>
             <p id="coach-latest-date" class="text-xs text-slate-500 dark:text-slate-400 mt-1">同步體重紀錄</p>
           </div>
 
@@ -192,8 +190,8 @@
 
           <div class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">階段減重成果</p>
-            <p id="coach-lost-weight" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">-- <span class="text-sm font-normal text-slate-400">kg</span></p>
-            <p id="coach-remaining-kg" class="text-xs text-slate-500 dark:text-slate-400 mt-1">距離目標還差 -- kg</p>
+            <p id="coach-lost-weight" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0.0 <span class="text-sm font-normal text-slate-400">kg</span></p>
+            <p id="coach-remaining-kg" class="text-xs text-slate-500 dark:text-slate-400 mt-1">距離目標還差 6.5 kg</p>
           </div>
         </div>
 
@@ -208,7 +206,56 @@
         </div>
       </div>
 
-      <!-- 5 種今日行程模式選擇器 -->
+      <!-- 今日熱量、蛋白質與步數即時概覽卡 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">🔥 今日熱量額度</span>
+            <button type="button" id="btn-jump-ai-camera" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">📸 AI 拍照記餐 →</button>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <p class="text-2xl font-black"><span id="coach-cal-used">0</span> <span class="text-xs font-normal text-slate-400">/ 2,000 kcal</span></p>
+            <span id="coach-cal-rem" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">剩 2,000</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden">
+            <div id="coach-cal-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">🥩 今日蛋白質進度</span>
+            <span class="text-[11px] text-slate-400">防肌肉流失關鍵</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <p class="text-2xl font-black"><span id="coach-pro-used">0</span> <span class="text-xs font-normal text-slate-400">/ 148 g</span></p>
+            <span id="coach-pro-rem" class="text-xs font-bold text-amber-600 dark:text-amber-400">還需 148g</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden">
+            <div id="coach-pro-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 今日日常步數卡片（支援 iOS 捷徑 ?steps= 同步與手動累加） -->
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">👟 今日日常步數</span>
+            <div class="flex items-center gap-1">
+              <button type="button" id="btn-add-1000-steps" class="px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold transition">+1,000步</button>
+              <button type="button" id="btn-edit-steps" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition">修改</button>
+            </div>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <p class="text-2xl font-black"><span id="coach-steps-used">5,600</span> <span class="text-xs font-normal text-slate-400">/ 7,500–8,000 步</span></p>
+            <span id="coach-steps-pct" class="text-xs font-bold text-sky-600 dark:text-sky-400">75%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-950 rounded-full overflow-hidden">
+            <div id="coach-steps-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 75%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 種行程模式切換器 -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -221,20 +268,20 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <button type="button" data-mode="normal" class="mode-pill p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5">
             <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">日常節奏</span>
-            <span class="font-extrabold text-sm">一般訓練/休息日</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400">2正餐＋1點心・步數8000</span>
+            <span class="font-extrabold text-sm">一般作息日</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">12:30早餐店・16:30點心・19:30便當</span>
           </button>
 
           <button type="button" data-mode="ball_early" class="mode-pill p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5">
             <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 w-fit">籃球早場</span>
-            <span class="font-extrabold text-sm">18:30-22:00 晚間打球</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400">17:00輕食・22:15復熱便當</span>
+            <span class="font-extrabold text-sm">晚間打球日 18:30–22:00</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">17:00香蕉豆漿・22:15賽後便當</span>
           </button>
 
           <button type="button" data-mode="ball_late" class="mode-pill p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5">
             <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 w-fit">籃球夜場</span>
-            <span class="font-extrabold text-sm">22:00-24:00 深夜打球</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400">19:00便當・00:15液態修復</span>
+            <span class="font-extrabold text-sm">深夜打球日 22:00–24:00</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">19:00便當・00:15賽後液態修復</span>
           </button>
 
           <button type="button" data-mode="gym_a" class="mode-pill p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5">
@@ -246,55 +293,53 @@
           <button type="button" data-mode="gym_b" class="mode-pill p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5">
             <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 w-fit">重訓 Day B</span>
             <span class="font-extrabold text-sm">健身房 Day B (下肢耐力)</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400">15下/休60秒・腿推機護腰</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">腿推15下休60s・球場穩定</span>
           </button>
         </div>
       </div>
 
-      <!-- 動態進食時間軸 + 關節防護卡 + AI 教練即時微調建議 -->
+      <!-- 動態進食時間軸 + AI 教練即時微調建議 + 下背關節防護卡 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Dynamic Meal Timeline</span>
-              <h3 id="coach-mode-heading" class="text-lg font-extrabold mt-0.5">今日專屬進食時間軸</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Dynamic Meal & Training Timeline</span>
+              <h3 id="coach-mode-heading" class="text-lg font-extrabold mt-0.5">一般作息日｜進食與活動時間軸</h3>
             </div>
             <span id="coach-active-week-pill" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               已同步第 1 週食譜
             </span>
           </div>
 
-          <!-- 動態進食時間軸列表 -->
           <div id="coach-meal-timeline" class="space-y-3"></div>
 
-          <!-- Gemini AI 教練即時微調建議區塊 -->
+          <!-- AI 教練即時微調建議區塊 -->
           <div class="bg-gradient-to-br from-emerald-500/10 via-slate-50 to-amber-500/10 dark:from-emerald-950/50 dark:via-slate-950 dark:to-amber-950/30 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
                   <span>✨ AI 教練即時微調建議</span>
                 </h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">即時分析你今日已攝取熱量、蛋白質、最新體重與行程模式</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">綜合今日剩餘熱量、蛋白質缺口與當前行程模式生成策略</p>
               </div>
               <button id="btn-ai-coach" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 shrink-0">
                 <span id="ai-btn-icon">✨</span>
-                <span id="ai-btn-label">分析今日進度並生成建議</span>
+                <span id="ai-btn-label">生成今日教練微調建議</span>
               </button>
             </div>
 
             <div id="ai-coach-output" class="bg-white/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-              點擊上方按鈕，AI 教練會根據你今日已紀錄的熱量與蛋白質缺口，提供今晚或賽後的精準微調策略與關節防護提示。
+              點擊上方按鈕，系統會立即分析你今日已紀錄的熱量、蛋白質缺口與目前選擇的作息／打球／重訓模式，給出精準下一餐與關節保護微調建議。
             </div>
           </div>
         </div>
 
-        <!-- 右側 1 欄：每日輪替關節護具提示卡 + 今日習慣打卡 -->
+        <!-- 右側 1 欄：下背與關節防護提示卡 + 今日習慣打卡 -->
         <div class="space-y-6">
-          <!-- 每日輪替關節與下背防護提示卡 -->
           <div class="bg-white dark:bg-slate-900/90 border border-amber-500/40 rounded-2xl p-5 shadow-sm dark:shadow-xl space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Joint & Spine Guard</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">每日輪替</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Joint & Lower-Back Guard</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">護腰護膝守則</span>
             </div>
             <h3 class="text-base font-extrabold flex items-center gap-1.5">
               <span>🛡️ 下背・膝蓋・肩膀防護重點</span>
@@ -306,7 +351,6 @@
             </div>
           </div>
 
-          <!-- 今日習慣快速打卡 -->
           <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm dark:shadow-xl space-y-3.5">
             <div class="flex items-center justify-between">
               <h3 class="text-base font-extrabold">✅ 今日核心習慣打卡</h3>
@@ -315,7 +359,7 @@
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
                 <input type="checkbox" data-habit="steps" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer" />
-                <span class="text-xs sm:text-sm font-bold">步行達 7,500–8,000 步</span>
+                <span class="text-xs sm:text-sm font-bold">日常步行達 7,500–8,000 步</span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
                 <input type="checkbox" data-habit="water" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer" />
@@ -323,7 +367,7 @@
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
                 <input type="checkbox" data-habit="protein" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer" />
-                <span class="text-xs sm:text-sm font-bold">蛋白質達標 145g+</span>
+                <span class="text-xs sm:text-sm font-bold">蛋白質達標 148g</span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
                 <input type="checkbox" data-habit="sleep" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer" />
@@ -336,17 +380,17 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: 熱量飲食 (Calories & Calculator)                    -->
+    <!-- TAB 2: 熱量飲食 & AI 拍照食物營養估算 (Core Feature)       -->
     <!-- ========================================================= -->
     <section id="tab-nutrition" class="tab-panel hidden space-y-6">
 
-      <!-- 今日熱量與營養素進度條 -->
+      <!-- 每日熱量與四大營養素進度條 (2,000 kcal / 148g P / 220g C / 58g F) -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Daily Nutrition Budget</span>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">今日熱量與蛋白質額度追蹤</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">目前設定目標：<span id="target-summary-label" class="font-bold text-emerald-600 dark:text-emerald-400">2,000 kcal · 蛋白質 148g</span></p>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">今日熱量與三大營養素進度</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">專屬減脂配額：<span class="font-bold text-emerald-600 dark:text-emerald-400">2,000 kcal · 蛋白質 148g · 碳水 220g · 脂肪 58g</span></p>
           </div>
           <button id="btn-reset-today-food" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-500/15 dark:bg-slate-950 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-800 text-xs font-bold transition self-start sm:self-auto">
             重置今日紀錄
@@ -354,22 +398,20 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- 熱量 -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
             <div class="flex justify-between items-baseline">
               <span class="text-xs font-bold text-slate-600 dark:text-slate-300">🔥 總熱量</span>
-              <span id="nut-cal-rem" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">剩餘 2000</span>
+              <span id="nut-cal-rem" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">剩餘 2,000</span>
             </div>
             <div class="flex items-baseline gap-1.5">
               <span id="nut-cal-val" class="text-2xl font-black">0</span>
-              <span id="nut-cal-max" class="text-xs text-slate-400">/ 2,000 kcal</span>
+              <span class="text-xs text-slate-400">/ 2,000 kcal</span>
             </div>
             <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden">
               <div id="nut-cal-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
-          <!-- 蛋白質 -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
             <div class="flex justify-between items-baseline">
               <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">🥩 蛋白質</span>
@@ -377,37 +419,35 @@
             </div>
             <div class="flex items-baseline gap-1.5">
               <span id="nut-pro-val" class="text-2xl font-black">0</span>
-              <span id="nut-pro-max" class="text-xs text-slate-400">/ 148 g</span>
+              <span class="text-xs text-slate-400">/ 148 g</span>
             </div>
             <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden">
               <div id="nut-pro-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
-          <!-- 碳水 -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
             <div class="flex justify-between items-baseline">
               <span class="text-xs font-bold text-amber-600 dark:text-amber-400">🍚 碳水化合物</span>
-              <span id="nut-carb-rem" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">參考 210g</span>
+              <span id="nut-carb-rem" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">剩餘 220g</span>
             </div>
             <div class="flex items-baseline gap-1.5">
               <span id="nut-carb-val" class="text-2xl font-black">0</span>
-              <span id="nut-carb-max" class="text-xs text-slate-400">/ 210 g</span>
+              <span class="text-xs text-slate-400">/ 220 g</span>
             </div>
             <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden">
               <div id="nut-carb-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
-          <!-- 脂肪 -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
             <div class="flex justify-between items-baseline">
-              <span class="text-xs font-bold text-sky-600 dark:text-sky-400">🥑 優質脂肪</span>
-              <span id="nut-fat-rem" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">參考 55g</span>
+              <span class="text-xs font-bold text-sky-600 dark:text-sky-400">🥑 脂肪</span>
+              <span id="nut-fat-rem" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">剩餘 58g</span>
             </div>
             <div class="flex items-baseline gap-1.5">
               <span id="nut-fat-val" class="text-2xl font-black">0</span>
-              <span id="nut-fat-max" class="text-xs text-slate-400">/ 55 g</span>
+              <span class="text-xs text-slate-400">/ 58 g</span>
             </div>
             <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden">
               <div id="nut-fat-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
@@ -416,64 +456,173 @@
         </div>
       </div>
 
-      <!-- 一鍵加入本週餐點 + 自訂新增與今日紀錄 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左側 7 欄：動態同步本週課表的餐點按鈕 -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Synced With Active Week</span>
-              <h3 class="text-lg font-extrabold mt-0.5">一鍵加入本週餐點</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">已自動同步目前選用週次的 3 款微波備餐便當與早餐店／打球補給</p>
+      <!-- ★★★ 核心新功能：AI 拍照 / 上傳食物營養估算 (Gemini Vision API) ★★★ -->
+      <div class="bg-gradient-to-br from-emerald-500/10 via-white to-amber-500/10 dark:from-emerald-950/50 dark:via-slate-900 dark:to-amber-950/30 border-2 border-emerald-500/40 rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950">AI Food Vision</span>
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Gemini 2.5 Flash 視覺營養估算</span>
             </div>
-            <span id="nut-synced-week-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              第 1 週菜單
-            </span>
+            <h2 class="text-lg sm:text-xl font-black mt-1.5">📸 AI 拍照 / 上傳食物營養估算</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">拍下餐點或從相簿選圖，自動壓縮傳送給 Gemini 估算熱量與三大營養素，微調後一鍵寫入今日紀錄</p>
           </div>
+          <button type="button" id="btn-toggle-inline-key" class="text-xs font-bold px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 transition self-start sm:self-auto shrink-0">
+            🔑 <span id="ai-scanner-key-badge">設定 Gemini API Key</span>
+          </button>
+        </div>
 
-          <div id="quick-add-meals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- JS 動態渲染 -->
+        <!-- 若尚未輸入 API Key，顯示內嵌快速設定提示框 -->
+        <div id="inline-api-key-box" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-800 dark:text-amber-300">🔑 尚未設定 Gemini API Key（完全免費申請）</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                請前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-emerald-600 dark:text-emerald-400">Google AI Studio (aistudio.google.com/apikey)</a> 建立免費金鑰並貼在下方，金鑰僅儲存在你這支手機的本機瀏覽器中。
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="inline-api-key-input" type="password" placeholder="貼上 AIzaSy 開頭的免費 Gemini API Key..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono focus:outline-none focus:border-emerald-500" />
+            <button id="btn-save-inline-key" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 transition">
+              儲存並啟用 AI 辨識
+            </button>
           </div>
         </div>
 
-        <!-- 右側 5 欄：自訂食物輸入 + 今日已吃清單 -->
-        <div class="lg:col-span-5 space-y-6">
-          <form id="custom-food-form" class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm dark:shadow-xl space-y-3.5">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Custom Quick Add</span>
-              <h3 class="text-base font-extrabold mt-0.5">自訂新增食物或外食</h3>
-            </div>
-
-            <div>
-              <label for="input-food-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">食物名稱</label>
-              <input id="input-food-name" type="text" required placeholder="例如：超商舒肥雞胸 + 無糖豆漿" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-            </div>
-
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- 左側 5 欄：拍照/選圖與備註輸入 -->
+          <div class="lg:col-span-5 bg-white/95 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="input-food-cal" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">熱量 (kcal)</label>
-                <input id="input-food-cal" type="number" min="0" step="1" required placeholder="320" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="input-food-pro" class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">蛋白質 (g)</label>
-                <input id="input-food-pro" type="number" min="0" step="0.1" required placeholder="36" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="input-food-carb" class="block text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">碳水 g (選填)</label>
-                <input id="input-food-carb" type="number" min="0" step="0.1" placeholder="12" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="input-food-fat" class="block text-xs font-semibold text-sky-600 dark:text-sky-400 mb-1">脂肪 g (選填)</label>
-                <input id="input-food-fat" type="number" min="0" step="0.1" placeholder="8" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
+              <label class="cursor-pointer py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-1.5">
+                <span>📷</span>
+                <span>拍攝食物照片</span>
+                <input id="input-food-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+
+              <label class="cursor-pointer py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-1.5">
+                <span>🖼️</span>
+                <span>從相簿上傳</span>
+                <input id="input-food-gallery" type="file" accept="image/*" class="hidden" />
+              </label>
             </div>
 
-            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
-              ＋ 加入今日飲食紀錄
-            </button>
-          </form>
+            <!-- 縮圖預覽區 -->
+            <div class="relative rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 aspect-[4/3] flex items-center justify-center">
+              <div id="food-preview-placeholder" class="text-center p-4 space-y-1.5">
+                <span class="text-3xl block">🍱</span>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400">尚未選擇餐點照片</p>
+                <p class="text-[11px] text-slate-400">支援自動壓縮至 800px 寬度，省流量且秒速辨識</p>
+              </div>
+              <img id="food-preview-img" src="" alt="待辨識食物預覽" class="hidden w-full h-full object-cover" />
+              <button type="button" id="btn-clear-food-photo" class="hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 hover:bg-rose-600 text-white text-xs font-bold transition">
+                ✕ 清除
+              </button>
+            </div>
 
-          <!-- 今日已紀錄清單 -->
+            <!-- 選填補充備註 -->
+            <div>
+              <label for="input-food-ai-note" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+                補充備註（選填，協助 AI 精準扣減份量）
+              </label>
+              <input id="input-food-ai-note" type="text" placeholder="例如：白飯只吃一半、雞腿已去皮、醬汁沒喝" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+
+            <button id="btn-analyze-food-photo" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+              <span id="analyze-food-icon">✨</span>
+              <span id="analyze-food-label">AI 自動估算熱量與營養素</span>
+            </button>
+          </div>
+
+          <!-- 右側 7 欄：AI 估算結果（可手動微調數值） -->
+          <div class="lg:col-span-7 bg-white/95 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div id="ai-food-empty-state" class="py-10 px-4 text-center space-y-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto text-2xl">
+                🔍
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold">等待分析食物照片</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                上傳外食、便當或點心照片後，Gemini AI 會針對你 <strong class="text-emerald-600 dark:text-emerald-400">2,000 kcal / 蛋白質 148g</strong> 的減脂目標拆解份量、熱量與三大營養素，並讓你自由微調後寫入紀錄。
+              </p>
+            </div>
+
+            <div id="ai-food-loading-state" class="hidden py-10 px-4 text-center space-y-3">
+              <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <p class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">Gemini 視覺教練正在分析食材與烹調油脂...</p>
+              <p class="text-xs text-slate-400">正在計算總熱量、蛋白質、碳水、脂肪與減脂注意事項</p>
+            </div>
+
+            <div id="ai-food-result-card" class="hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="w-full">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase">AI 估算完成 · 欄位數值可直接微調</span>
+                    <span id="res-ai-portion-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">約 1 份</span>
+                  </div>
+                  <input id="res-ai-food-name" type="text" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm sm:text-base font-black focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <!-- 4 項可編輯營養素輸入框 -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <label for="res-ai-cal" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">🔥 熱量 (kcal)</label>
+                  <input id="res-ai-cal" type="number" min="0" step="1" class="w-full bg-white dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-base font-black focus:outline-none focus:border-emerald-500" />
+                </div>
+
+                <div class="p-3 rounded-xl bg-emerald-500/5 dark:bg-slate-900 border border-emerald-500/30">
+                  <label for="res-ai-pro" class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">🥩 蛋白質 (g)</label>
+                  <input id="res-ai-pro" type="number" min="0" step="0.1" class="w-full bg-white dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-emerald-500/40 text-base font-black text-emerald-600 dark:text-emerald-400 focus:outline-none focus:border-emerald-500" />
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <label for="res-ai-carb" class="block text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">🍚 碳水 (g)</label>
+                  <input id="res-ai-carb" type="number" min="0" step="0.1" class="w-full bg-white dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-base font-black text-amber-600 dark:text-amber-400 focus:outline-none focus:border-emerald-500" />
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <label for="res-ai-fat" class="block text-[11px] font-bold text-sky-600 dark:text-sky-400 mb-1">🥑 脂肪 (g)</label>
+                  <input id="res-ai-fat" type="number" min="0" step="0.1" class="w-full bg-white dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-base font-black text-sky-600 dark:text-sky-400 focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <!-- 隱藏油脂/高鈉警示 + 營養師微調建議 -->
+              <div id="res-ai-warning-box" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
+                <strong>⚠️ 減脂陷阱提醒：</strong>
+                <span id="res-ai-warning-text"></span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                <strong class="text-amber-700 dark:text-amber-300">💡 專屬減脂搭配建議：</strong>
+                <span id="res-ai-coach-tip"></span>
+              </div>
+
+              <button id="btn-commit-ai-food" type="button" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                <span>確認加入今日飲食紀錄</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 專屬 7 組一鍵快速餐點 + 今日已紀錄清單 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">7 Tailored Quick Presets</span>
+              <h3 class="text-lg font-extrabold mt-0.5">專屬一鍵快速餐點（早餐店・超商・微波便當・賽後）</h3>
+            </div>
+            <span id="nut-synced-week-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              第 1 週
+            </span>
+          </div>
+
+          <div id="quick-add-meals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <!-- 今日已紀錄餐點清單 -->
           <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm dark:shadow-xl space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-base font-extrabold">今日已紀錄餐點</h3>
@@ -481,76 +630,90 @@
             </div>
             <div id="logged-food-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
           </div>
+
+          <!-- 手動輸入備用表單 -->
+          <form id="custom-food-form" class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm dark:shadow-xl space-y-3.5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Manual Entry</span>
+              <h3 class="text-base font-extrabold mt-0.5">手動輸入單品或飲料</h3>
+            </div>
+
+            <div>
+              <label for="input-food-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">食物名稱</label>
+              <input id="input-food-name" type="text" required placeholder="例如：無糖美式咖啡 / 希臘優格" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="input-food-cal" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">熱量 (kcal)</label>
+                <input id="input-food-cal" type="number" min="0" step="1" required placeholder="150" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="input-food-pro" class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">蛋白質 (g)</label>
+                <input id="input-food-pro" type="number" min="0" step="0.1" required placeholder="15" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="input-food-carb" class="block text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">碳水 (g)</label>
+                <input id="input-food-carb" type="number" min="0" step="0.1" placeholder="10" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="input-food-fat" class="block text-xs font-semibold text-sky-600 dark:text-sky-400 mb-1">脂肪 (g)</label>
+                <input id="input-food-fat" type="number" min="0" step="0.1" placeholder="4" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs transition">
+              ＋ 加入今日飲食紀錄
+            </button>
+          </form>
         </div>
       </div>
 
-      <!-- 可收合互動式 BMR / TDEE 計算機 -->
-      <details class="group bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-xl overflow-hidden" open>
+      <!-- 可收合互動式 BMR / TDEE 參考計算機 -->
+      <details class="group bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-xl overflow-hidden">
         <summary class="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-3 select-none">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Interactive Metabolic Calculator</span>
-            <h3 class="text-lg font-extrabold mt-0.5">互動式 BMR / TDEE 與每日熱量目標計算機</h3>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Reference Metabolic Calculator</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-0.5">互動式 BMR / TDEE 與熱量赤字參考計算機（22歲 · 179.8cm）</h3>
           </div>
           <span class="p-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-bold group-open:rotate-180 transition-transform">
             ▼
           </span>
         </summary>
 
-        <div class="px-5 pb-6 sm:px-6 border-t border-slate-200 dark:border-slate-800 pt-5 space-y-5">
+        <div class="px-5 pb-6 sm:px-6 border-t border-slate-200 dark:border-slate-800 pt-5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="lg:col-span-6 grid grid-cols-2 gap-3">
               <div>
-                <label for="calc-gender" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">生理性別</label>
-                <select id="calc-gender" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
-                  <option value="male" selected>男性</option>
-                  <option value="female">女性</option>
-                </select>
-              </div>
-              <div>
-                <label for="calc-age" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">年齡 (歲)</label>
-                <input id="calc-age" type="number" value="22" min="15" max="80" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="calc-height" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">身高 (cm)</label>
-                <input id="calc-height" type="number" value="179.8" step="0.1" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="calc-weight" class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">計算體重 (kg)</label>
+                <label for="calc-weight" class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">模擬體重 (kg)</label>
                 <input id="calc-weight" type="number" value="84.5" step="0.1" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/40 text-sm font-bold focus:outline-none focus:border-emerald-500" />
               </div>
-              <div class="col-span-2">
-                <label for="calc-activity" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">活動量係數</label>
+              <div>
+                <label for="calc-activity" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">每週活動量係數</label>
                 <select id="calc-activity" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
-                  <option value="1.375">1.375｜久坐少動</option>
-                  <option value="1.45" selected>1.45｜輕中度（每週1-2次籃球＋步數5,600）</option>
-                  <option value="1.55">1.55｜中度規律（籃球＋每週2次重訓＋8,000步）</option>
-                  <option value="1.65">1.65｜高度活躍（每週運動5天以上）</option>
+                  <option value="1.45">1.45｜1-2次籃球＋5,600步</option>
+                  <option value="1.52" selected>1.52｜籃球＋每週2次重訓＋7,500步</option>
+                  <option value="1.60">1.60｜高活躍＋每日8,500步以上</option>
                 </select>
               </div>
             </div>
 
-            <div class="lg:col-span-5 space-y-3">
-              <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">基礎代謝 BMR</p>
-                  <p id="calc-res-bmr" class="text-lg sm:text-xl font-black mt-1">1,864</p>
-                  <p class="text-[10px] text-slate-400">kcal/日</p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">總消耗 TDEE</p>
-                  <p id="calc-res-tdee" class="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400 mt-1">2,703</p>
-                  <p class="text-[10px] text-slate-400">kcal/日</p>
-                </div>
-                <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">建議減脂攝取</p>
-                  <p id="calc-res-target" class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">2,053</p>
-                  <p id="calc-res-pro-hint" class="text-[10px] text-emerald-600/80 dark:text-emerald-300/80">蛋白質 ~148g</p>
-                </div>
+            <div class="lg:col-span-6 grid grid-cols-3 gap-2.5">
+              <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">基礎代謝 BMR</p>
+                <p id="calc-res-bmr" class="text-lg sm:text-xl font-black mt-1">1,864</p>
+                <p class="text-[10px] text-slate-400">kcal/日</p>
               </div>
-
-              <button id="btn-apply-calc-targets" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 font-extrabold text-xs transition">
-                ✓ 套用此計算結果為我的每日熱量與蛋白質目標
-              </button>
+              <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+                <p class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">總消耗 TDEE</p>
+                <p id="calc-res-tdee" class="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400 mt-1">2,833</p>
+                <p class="text-[10px] text-slate-400">kcal/日</p>
+              </div>
+              <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-3 text-center">
+                <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">執行目標熱量</p>
+                <p class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">2,000</p>
+                <p class="text-[10px] text-emerald-600/80 dark:text-emerald-300/80">蛋白質 148g</p>
+              </div>
             </div>
           </div>
         </div>
@@ -558,17 +721,16 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: 體重體態 (Weight & Physique)                        -->
+    <!-- TAB 3: 體重體態 (Weight & Physique Tracker)               -->
     <!-- ========================================================= -->
     <section id="tab-progress" class="tab-panel hidden space-y-6">
 
-      <!-- 早晨體重紀錄與原生 SVG 趨勢折線圖 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form id="weight-log-form" class="lg:col-span-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4 self-start">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Morning Fasted Weigh-In</span>
             <h2 class="text-lg font-extrabold mt-0.5">新增早晨空腹體重</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">建議每週固定量 2–3 次起床如廁後空腹體重</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">建議每週固定量 2–3 次起床如廁後空腹體重（或透過 iOS 捷徑自動同步）</p>
           </div>
 
           <div>
@@ -578,7 +740,7 @@
 
           <div>
             <label for="input-weight-kg" class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">空腹體重 (kg)</label>
-            <input id="input-weight-kg" type="number" step="0.1" min="40" max="200" required placeholder="例如：83.4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/40 text-base font-black focus:outline-none focus:border-emerald-500" />
+            <input id="input-weight-kg" type="number" step="0.1" min="40" max="200" required placeholder="例如：83.8" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/40 text-base font-black focus:outline-none focus:border-emerald-500" />
           </div>
 
           <div>
@@ -595,7 +757,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Weight Trend SVG</span>
-              <h3 class="text-lg font-extrabold mt-0.5">體重下降趨勢曲線圖</h3>
+              <h3 class="text-lg font-extrabold mt-0.5">體重下降趨勢曲線圖（84.5 kg → 78.0 kg）</h3>
             </div>
             <div class="flex items-center gap-4 text-xs">
               <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -622,12 +784,11 @@
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Physique Transformation Wall</span>
-          <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">體態紀錄上傳與前後對比牆</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">照片透過 HTML5 Canvas 自動壓縮（最大寬度 600px / JPEG 0.7），安全保存在手機本機</p>
+          <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">體態紀錄上傳與「最早紀錄 vs 最新紀錄」對比牆</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">照片透過 HTML5 Canvas 自動壓縮（最大寬度 600px / JPEG 0.7），100% 儲存在你手機本機空間，絕不公開</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- 上傳表單 -->
           <form id="physique-upload-form" class="lg:col-span-5 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 self-start">
             <h4 class="text-sm font-extrabold">📸 上傳今日體態照</h4>
 
@@ -636,14 +797,22 @@
               <input id="input-physique-file" type="file" accept="image/*" required class="block w-full text-xs text-slate-500 dark:text-slate-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500/20 file:text-emerald-700 dark:file:text-emerald-300 hover:file:bg-emerald-500/30 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer" />
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
               <div>
-                <label for="input-physique-date" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">拍攝日期</label>
-                <input id="input-physique-date" type="date" required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500" />
+                <label for="input-physique-angle" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">拍攝角度</label>
+                <select id="input-physique-angle" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500">
+                  <option value="正面" selected>正面</option>
+                  <option value="側面">側面</option>
+                  <option value="背面">背面</option>
+                </select>
               </div>
               <div>
-                <label for="input-physique-weight" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">當日體重 (kg)</label>
-                <input id="input-physique-weight" type="number" step="0.1" required placeholder="83.6" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500" />
+                <label for="input-physique-date" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">拍攝日期</label>
+                <input id="input-physique-date" type="date" required class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="input-physique-weight" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">當日體重</label>
+                <input id="input-physique-weight" type="number" step="0.1" required placeholder="84.5" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
 
@@ -653,11 +822,10 @@
             </div>
 
             <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg">
-              壓縮並儲存至對比牆
+              壓縮並儲存至本機對比牆
             </button>
           </form>
 
-          <!-- 最早紀錄 vs 最新紀錄 並排對比 -->
           <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="text-sm font-extrabold text-amber-600 dark:text-amber-400">⚡ 最早紀錄 vs 最新紀錄 前後對比</h4>
@@ -669,7 +837,6 @@
           </div>
         </div>
 
-        <!-- 所有體態相簿時間軸 -->
         <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h4 class="text-sm font-bold text-slate-600 dark:text-slate-300">體態變化時間軸紀錄</h4>
           <div id="physique-timeline-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -678,15 +845,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: 本週課表與食譜 (Weekly Recipes, Workouts & Updater) -->
+    <!-- TAB 4: 週課表庫 (4-Week Progressive Plans & Rest Timer)   -->
     <!-- ========================================================= -->
     <section id="tab-weekly" class="tab-panel hidden space-y-6">
 
-      <!-- 週次切換與內建 4 週漸進課表庫 -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">4-Week Progressive Curriculum + Custom Weeks</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">4-Week Progressive Curriculum + JSON Updater</span>
             <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">選擇本週執行課表與備餐食譜</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">切換週次後，會自動同步更新「今日教練時間軸」與「熱量飲食一鍵餐點」</p>
           </div>
@@ -695,11 +861,10 @@
           </span>
         </div>
 
-        <!-- 週次選擇按鈕列 (第 1 週 ~ 第 4 週 + 自訂匯入週次) -->
         <div id="week-selector-tabs" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- 本週微波備餐食譜 (3 款不軟爛高蛋白便當) -->
+      <!-- 本週微波備餐食譜 -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -712,16 +877,15 @@
         <div id="weekly-bentos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- 本週護腰版訓練課表 (Day A & Day B) ＋ 內建組間休息倒數計時器 -->
+      <!-- 本週護腰版訓練課表 ＋ 內建組間休息倒數計時器 -->
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Spine-Safe Gym Workouts</span>
             <h3 class="text-lg font-extrabold mt-0.5">本週護腰版重訓課表（避開脊椎負重・15下肌耐力）</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊圓圈紀錄完成組數，搭配右側休息計時器嚴格控制 45–60 秒組間休息</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊圓圈紀錄完成組數，搭配右側休息計時器嚴格控制 45–90 秒組間休息</p>
           </div>
 
-          <!-- 內建 SVG 圓環進度倒數計時器 -->
           <div class="bg-slate-50 dark:bg-slate-950 border border-amber-500/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
@@ -752,7 +916,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Day A -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between">
               <div>
@@ -764,7 +927,6 @@
             <div id="workout-day-a-list" class="space-y-2.5"></div>
           </div>
 
-          <!-- Day B -->
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between">
               <div>
@@ -778,24 +940,21 @@
         </div>
       </div>
 
-      <!-- 每週更新中心 (No-Code Weekly Updater) -->
+      <!-- 每週 JSON 更新中心 -->
       <div class="bg-gradient-to-br from-emerald-500/10 via-white to-amber-500/10 dark:from-emerald-950/40 dark:via-slate-900 dark:to-amber-950/30 border-2 border-emerald-500/40 rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">No-Code Weekly Updater · 免改 GitHub 程式碼</span>
-            <h3 class="text-lg sm:text-xl font-black mt-0.5">🔄 每週更新中心（一鍵向 Gemini 索取下週課表並匯入）</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">以後每週只需兩步驟，即可直接把新食譜與新菜單存進手機，完全不需要重新上傳 GitHub！</p>
-          </div>
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">No-Code Weekly JSON Updater · 免改 GitHub 程式碼</span>
+          <h3 class="text-lg sm:text-xl font-black mt-0.5">🔄 每週課表與食譜 JSON 更新中心</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">以後每週只需兩步驟，即可直接把第 5 週、第 6 週新食譜與新菜單存進手機，不需要重新上傳 GitHub！</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Step 1 -->
           <div class="lg:col-span-5 bg-white/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black text-xs">步驟 1</span>
               <h4 class="text-base font-extrabold">複製專屬指令給 Gemini</h4>
               <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                系統會自動帶入你<strong>目前最新體重</strong>、<strong>2,000 kcal / 148g 蛋白質目標</strong>，以及<strong>免葉菜微波便當＋護腰/護膝/護肩器械訓練</strong>條件，生成標準 JSON 指令。
+                系統會自動帶入你<strong>目前最新體重</strong>、<strong>2,000 kcal / 148g 蛋白質</strong>目標，以及<strong>免葉菜微波便當＋護腰/護膝/護肩器械訓練</strong>條件。
               </p>
             </div>
             <button id="btn-copy-gemini-prompt" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-2">
@@ -804,14 +963,13 @@
             </button>
           </div>
 
-          <!-- Step 2 -->
           <div class="lg:col-span-7 bg-white/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-xs">步驟 2</span>
                 <h4 class="text-base font-extrabold">貼上 Gemini 回覆的 JSON 並套用</h4>
               </div>
-              <button id="btn-paste-sample-json" type="button" class="text-[11px] text-slate-400 hover:text-emerald-400 underline">填入格式範例</button>
+              <button id="btn-paste-sample-json" type="button" class="text-[11px] text-slate-400 hover:text-emerald-400 underline">填入第 5 週範例</button>
             </div>
 
             <textarea id="import-week-json-input" rows="4" placeholder='將 Gemini 產生的 JSON 代碼完整貼在這裡（支援自動過濾 ```json 標記）...' class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono focus:outline-none focus:border-emerald-500"></textarea>
@@ -831,36 +989,78 @@
 
   </main>
 
-  <!-- 備份與資料管理 Modal (Backup / Restore Modal) -->
-  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5">
+  <!-- 備份/設定 Modal (Top-right button) -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
-          <h3 class="text-lg font-black">⚙️ 資料備份、還原與系統設定</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">換手機或清除瀏覽器快取前，建議先匯出 JSON 備份檔</p>
+          <h3 class="text-lg font-black">⚙️ 備份與系統設定</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">管理 Gemini API Key、iOS 捷徑同步與完整 JSON 備份</p>
         </div>
         <button id="btn-close-backup" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-200">
           ✕
         </button>
       </div>
 
+      <!-- 1. Gemini API Key 設定區 -->
+      <div class="p-4 rounded-xl bg-emerald-500/5 dark:bg-slate-950 border border-emerald-500/30 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">🔑 Gemini API Key（AI 食物拍照辨識與教練建議）</p>
+          <span id="modal-api-status" class="text-[11px] font-bold text-amber-500">尚未設定</span>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-600 dark:text-emerald-400">aistudio.google.com/apikey</a> 登入 Google 帳號點擊「Create API key」即可免費取得金鑰。金鑰僅保存在這支手機本機中。
+        </p>
+        <div class="flex gap-2">
+          <input id="input-gemini-api-key" type="password" placeholder="貼上 AIzaSy 開頭的 Gemini API Key..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono focus:outline-none focus:border-emerald-500" />
+          <button id="btn-save-api-key" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 transition">
+            儲存
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button id="btn-test-api-key" type="button" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+            ⚡ 測試 API 連線狀態
+          </button>
+          <button id="btn-clear-api-key" type="button" class="text-[11px] text-slate-400 hover:text-rose-400">
+            清除金鑰
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. iOS 捷徑 URL 自動同步範例 -->
+      <div class="p-4 rounded-xl bg-sky-500/5 dark:bg-slate-950 border border-sky-500/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-sky-700 dark:text-sky-300">📱 iPhone 捷徑健康資料同步網址範例</p>
+          <button id="btn-copy-shortcut-url" type="button" class="text-xs font-extrabold text-sky-600 dark:text-sky-400 hover:underline">
+            📋 複製範例網址
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          在 iPhone「捷徑」App 使用「尋找健康樣本」讀取步數與體重後，打開下方格式網址即可自動寫入本機紀錄：
+        </p>
+        <code class="block p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-sky-700 dark:text-sky-300 break-all">
+          https://tainai0115.github.io/fittrack_tainai/?steps=8500&amp;weight=83.8
+        </code>
+      </div>
+
+      <!-- 3. 匯出與還原 JSON 備份 -->
       <div class="space-y-3">
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <p class="text-xs font-bold">1. 匯出完整紀錄備份檔（含體重、照片、自訂課表）</p>
+          <p class="text-xs font-bold">💾 匯出完整紀錄備份檔（含體重、飲食、壓縮體態照、自訂課表）</p>
           <button id="btn-export-backup" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
             ⬇️ 下載 FitTrack78 完整備份 (.json)
           </button>
         </div>
 
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <p class="text-xs font-bold">2. 從備份檔還原紀錄</p>
+          <p class="text-xs font-bold">📂 從備份檔還原紀錄</p>
           <input id="input-import-backup" type="file" accept=".json,application/json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-700 dark:file:text-amber-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl" />
         </div>
 
         <div class="p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/25 flex items-center justify-between gap-3">
           <div>
-            <p class="text-xs font-bold text-rose-600 dark:text-rose-400">恢復系統出廠預設值</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">清除所有自訂紀錄並還原為初始 4 週課表</p>
+            <p class="text-xs font-bold text-rose-600 dark:text-rose-400">恢復出廠預設值</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">清除所有自訂紀錄並還原為初始 84.5 kg 基準</p>
           </div>
           <button id="btn-factory-reset" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 font-extrabold text-xs shrink-0">
             重置系統
@@ -870,19 +1070,40 @@
     </div>
   </div>
 
+  <!-- 手動修改今日步數 Modal -->
+  <div id="steps-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <form id="steps-modal-form" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-black">👟 設定今日總步數</h3>
+      <input id="input-manual-steps" type="number" min="0" max="100000" step="1" required placeholder="例如：7850" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base font-black focus:outline-none focus:border-sky-500" />
+      <div class="flex gap-2">
+        <button type="button" id="btn-close-steps-modal" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">取消</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold">儲存步數</button>
+      </div>
+    </form>
+  </div>
+
   <script>
     /**
-     * FitTrack 78 專屬減脂中心 - 完整單頁應用核心引擎
-     * 支援：4 週漸進課表庫、免改 GitHub 程式碼之 JSON 週課表熱更新、
-     * 動態進食時間軸、Gemini AI 即時微調建議、Canvas 體態照片壓縮對比牆
+     * FitTrack 78 專屬減脂中心 - 個人化完整單頁應用
+     * 專屬基準：22歲男性 / 179.8cm / 84.5kg -> 78.0kg / 0.65kg/週 / 2,000 kcal / P:148g / C:220g / F:58g
      */
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'fittrack78_pro_state_v2';
+      const STORAGE_KEY = 'fittrack78_personal_v4';
       const INITIAL_WEIGHT = 84.5;
       const TARGET_WEIGHT = 78.0;
       const WEEKLY_PACE = 0.65;
+      const DAILY_STEPS_GOAL = 7800;
+
+      const DAILY_TARGETS = {
+        calories: 2000,
+        protein: 148,
+        carbs: 220,
+        fat: 58
+      };
+
+      const ENV_API_KEY = "";
 
       // =========================================================
       // 1. 內建 4 週漸進式食譜與護腰訓練課表資料庫
@@ -895,36 +1116,36 @@
           bentos: [
             {
               id: 'w1_b1',
-              tag: '便當 1｜多汁首選',
-              name: '照燒去皮雞腿時蔬便當',
+              tag: '微波便當 A｜多汁首選',
+              name: '照燒去皮雞腿排 + 花椰菜/杏鮑菇 + 飯 150g',
               calories: 590,
               protein: 46,
-              carbs: 62,
+              carbs: 58,
               fat: 16,
-              ingredients: '去皮雞腿排 200g、綠花椰菜、玉米筍、杏鮑菇、紫米白飯 150g',
+              ingredients: '去皮雞腿排 200g、綠花椰菜、杏鮑菇、紫米白飯 150g',
               prepTip: '雞腿乾煎上色後淋醬油、味醂、蒜末收汁，微波 2 分半依然軟嫩多汁。'
             },
             {
               id: 'w1_b2',
-              tag: '便當 2｜爽脆開胃',
-              name: '泡菜蒜香豬里肌拌飯盒',
+              tag: '微波便當 B｜爽脆開胃',
+              name: '泡菜蒜香豬里肌/牛板腱 + 毛豆/菇類 + 飯 150g',
               calories: 610,
               protein: 48,
-              carbs: 65,
-              fat: 15,
-              ingredients: '豬里肌肉片 180g、洋蔥絲、鴻喜菇、冷凍毛豆仁半碗、白飯 150g',
+              carbs: 60,
+              fat: 17,
+              ingredients: '豬里肌或牛板腱 180g、鴻喜菇、冷凍毛豆仁半碗、白飯 150g',
               prepTip: '肉片與菇類快炒分裝；微波加熱後再夾入冷韓式泡菜，口感爽脆不軟爛。'
             },
             {
               id: 'w1_b3',
-              tag: '便當 3｜一鍋燉煮',
-              name: '番茄燉雞胸咖哩燉肉盒',
+              tag: '微波便當 C｜一鍋燉煮',
+              name: '義式番茄燉雞胸馬鈴薯紅蘿蔔盒',
               calories: 570,
               protein: 45,
-              carbs: 64,
-              fat: 12,
-              ingredients: '雞胸肉塊 200g、牛番茄 2 顆、紅蘿蔔、馬鈴薯塊、白飯 130g',
-              prepTip: '雞胸先用少許優格或太白粉抓醃防柴，加半塊咖哩塊一鍋燉煮，復熱超滑嫩。'
+              carbs: 56,
+              fat: 14,
+              ingredients: '雞胸肉塊 200g、牛番茄 2 顆、紅蘿蔔、馬鈴薯塊、義式香料',
+              prepTip: '雞胸先用少許優格或太白粉抓醃防柴，與番茄薯塊一鍋燉煮，復熱超滑嫩。'
             }
           ],
           dayA: {
@@ -955,18 +1176,18 @@
           bentos: [
             {
               id: 'w2_b1',
-              tag: '便當 1｜Omega-3 抗發炎',
+              tag: '微波便當 A｜Omega-3 抗發炎',
               name: '義式香草烤鮭魚毛豆飯盒',
-              calories: 620,
-              protein: 44,
+              calories: 615,
+              protein: 45,
               carbs: 58,
-              fat: 21,
-              ingredients: '鮭魚菲力 160g、冷凍熟毛豆仁半碗、四季豆、彩椒、白飯 150g',
-              prepTip: '鮭魚撒海鹽與義式香料氣炸 12 分鐘，Omega-3 優質油脂有助關節與肌肉修復。'
+              fat: 20,
+              ingredients: '鮭魚菲力 160g、冷凍熟毛豆仁半碗、綠花椰菜、白飯 150g',
+              prepTip: '鮭魚撒海鹽與義式香料氣炸 12 分鐘，Omega-3 有助關節與肌肉修復。'
             },
             {
               id: 'w2_b2',
-              tag: '便當 2｜高鐵質補血氣',
+              tag: '微波便當 B｜高鐵質補血氣',
               name: '黑胡椒牛板腱杏鮑菇便當',
               calories: 600,
               protein: 47,
@@ -977,14 +1198,14 @@
             },
             {
               id: 'w2_b3',
-              tag: '便當 3｜雙重植物動物蛋白',
-              name: '味噌板豆腐燉雞腿時蔬盒',
+              tag: '微波便當 C｜雙重蛋白',
+              name: '味噌板豆腐燉去皮雞腿時蔬盒',
               calories: 580,
               protein: 46,
               carbs: 58,
               fat: 16,
-              ingredients: '去皮雞腿切塊 170g、板豆腐半盒、白蘿蔔、香菇、紫米飯 140g',
-              prepTip: '白蘿蔔與板豆腐吸飽味噌湯汁，微波後依然熱騰騰又極具飽足感。'
+              ingredients: '去皮雞腿切塊 170g、板豆腐半盒、香菇、紫米飯 140g',
+              prepTip: '板豆腐與香菇吸飽味噌湯汁，微波後依然熱騰騰又極具飽足感。'
             }
           ],
           dayA: {
@@ -1015,35 +1236,35 @@
           bentos: [
             {
               id: 'w3_b1',
-              tag: '便當 1｜低脂高纖',
-              name: '蒜蓉清蒸鯛魚南瓜雜糧盒',
+              tag: '微波便當 A｜低脂高纖',
+              name: '蒜蓉清蒸鯛魚毛豆雜糧盒',
               calories: 550,
               protein: 45,
-              carbs: 64,
+              carbs: 62,
               fat: 11,
-              ingredients: '台灣鯛魚片 220g、栗子南瓜 150g、秋葵、黑木耳、糙米白飯 130g',
-              prepTip: '秋葵與木耳富含水溶性膳食纖維，微波後依然脆口，幫助腸道順暢。'
+              ingredients: '台灣鯛魚片 220g、冷凍熟毛豆仁半碗、綠花椰菜、糙米飯 140g',
+              prepTip: '魚片鋪蒜末蒸熟分裝，搭配高蛋白毛豆仁，微波復熱清爽零負擔。'
             },
             {
               id: 'w3_b2',
-              tag: '便當 2｜超高蛋白',
+              tag: '微波便當 B｜超高蛋白',
               name: '蔥鹽舒肥雞胸雙菇便當',
               calories: 565,
               protein: 49,
-              carbs: 60,
+              carbs: 58,
               fat: 13,
-              ingredients: '舒肥雞胸厚片 210g、雪白菇、玉米筍、綠花椰菜、白飯 150g',
+              ingredients: '舒肥雞胸厚片 210g、杏鮑菇、鴻喜菇、綠花椰菜、白飯 150g',
               prepTip: '雞胸切成厚塊並淋上少許蔥鹽橄欖油，微波 2 分鐘鎖住肉汁完全不乾柴。'
             },
             {
               id: 'w3_b3',
-              tag: '便當 3｜微辣燃脂',
-              name: '韓式辣醬炒牛腱櫛瓜毛豆盒',
+              tag: '微波便當 C｜微辣燃脂',
+              name: '韓式辣醬炒牛板腱櫛瓜毛豆盒',
               calories: 615,
               protein: 48,
-              carbs: 63,
+              carbs: 62,
               fat: 17,
-              ingredients: '薄切牛腱肉 180g、櫛瓜厚片、洋蔥、毛豆仁半碗、白飯 150g',
+              ingredients: '牛板腱薄片 180g、櫛瓜厚片、毛豆仁半碗、白飯 150g',
               prepTip: '櫛瓜切 1 公分厚片煎香，保留水分與咬勁，搭配微辣韓式辣醬超下飯。'
             }
           ],
@@ -1075,35 +1296,35 @@
           bentos: [
             {
               id: 'w4_b1',
-              tag: '便當 1｜高蛋白低脂漢堡排',
+              tag: '微波便當 A｜多汁漢堡排',
               name: '日式照燒雞胸豆腐漢堡排便當',
               calories: 585,
               protein: 47,
-              carbs: 60,
+              carbs: 58,
               fat: 15,
-              ingredients: '雞胸絞肉＋板豆腐手打漢堡排 220g、綠花椰菜、紅蘿蔔、白飯 150g',
+              ingredients: '雞胸絞肉＋板豆腐手打漢堡排 220g、綠花椰菜、白飯 150g',
               prepTip: '雞胸絞肉混入壓碎的板豆腐，煎熟後鬆軟多汁，微波 2 分鐘完全不乾硬。'
             },
             {
               id: 'w4_b2',
-              tag: '便當 2｜台式風味控油版',
+              tag: '微波便當 B｜台式控油版',
               name: '蒜香豬里肌櫛瓜毛豆飯盒',
               calories: 595,
               protein: 46,
-              carbs: 62,
+              carbs: 60,
               fat: 16,
               ingredients: '豬里肌薄片 180g、櫛瓜、鴻喜菇、冷凍毛豆仁半碗、紫米白飯 150g',
               prepTip: '用少許蒜末與黑胡椒醬調味取代高油熱炒，香氣十足又嚴格控管脂肪。'
             },
             {
               id: 'w4_b3',
-              tag: '便當 3｜雙碳水穩血糖',
-              name: '番茄羅勒燉牛腱地瓜飯盒',
+              tag: '微波便當 C｜雙碳水穩血糖',
+              name: '番茄羅勒燉牛板腱地瓜飯盒',
               calories: 610,
-              protein: 45,
-              carbs: 64,
+              protein: 46,
+              carbs: 62,
               fat: 17,
-              ingredients: '瘦牛腱塊 180g、牛番茄、洋蔥、綠花椰菜、冰心地瓜 120g＋白飯 80g',
+              ingredients: '牛板腱塊 180g、牛番茄、綠花椰菜、冰心地瓜 120g＋白飯 80g',
               prepTip: '地瓜與白飯雙碳水搭配，提供極佳飽足感與持久穩定的肝醣釋放。'
             }
           ],
@@ -1130,63 +1351,62 @@
         }
       ];
 
-      // 固定外食與打球補給餐點（與每週 3 款便當合併顯示於熱量飲食頁）
-      const STATIC_SNACK_MEALS = [
+      // 專屬 7 組一鍵快速餐點（4 組固定外食／補給 ＋ 當前週次的 3 款微波便當）
+      const STATIC_FOUR_PRESETS = [
         {
-          id: 'static_b1',
-          tag: '早餐店高蛋白 A',
+          id: 'preset_1',
+          tag: '1｜早餐店高蛋白',
           color: 'amber',
-          name: '里肌肉蛋吐司(去美乃滋) + 無糖豆漿400ml + 水煮蛋',
-          calories: 560,
-          protein: 44,
-          carbs: 52,
+          name: '早餐店：里肌蛋吐司(去美乃滋) + 無糖豆漿 + 水煮蛋',
+          calories: 520,
+          protein: 42,
+          carbs: 48,
+          fat: 15
+        },
+        {
+          id: 'preset_2',
+          tag: '2｜早餐店少油選',
+          color: 'amber',
+          name: '早餐店：鮪魚蛋餅(少油) + 無糖豆漿 + 荷包蛋',
+          calories: 510,
+          protein: 39,
+          carbs: 44,
           fat: 18
         },
         {
-          id: 'static_b2',
-          tag: '早餐店高蛋白 B',
-          color: 'amber',
-          name: '少油鮪魚蛋餅 + 無糖豆漿400ml + 荷包蛋',
-          calories: 540,
-          protein: 40,
-          carbs: 48,
-          fat: 20
+          id: 'preset_3',
+          tag: '3｜超商防暴食點心',
+          color: 'sky',
+          name: '超商點心：無糖高纖豆漿 + 茶葉蛋 2 顆',
+          calories: 280,
+          protein: 27,
+          carbs: 14,
+          fat: 12
         },
         {
-          id: 'static_pre',
-          tag: '賽前能量輕食',
+          id: 'preset_7',
+          tag: '7｜打球賽後修復',
           color: 'sky',
-          name: '香蕉 1 根 + 400ml 無糖豆漿',
-          calories: 270,
-          protein: 15,
-          carbs: 42,
-          fat: 5
-        },
-        {
-          id: 'static_post',
-          tag: '賽後液態修復',
-          color: 'sky',
-          name: '乳清蛋白 1 份 + 茶葉蛋 1 顆',
-          calories: 195,
-          protein: 31,
-          carbs: 4,
-          fat: 6
+          name: '打球賽後修復：乳清蛋白 1 份 + 香蕉 1 根',
+          calories: 230,
+          protein: 25,
+          carbs: 28,
+          fat: 2
         }
       ];
 
-      // 每日輪替關節與下背防護提示庫
       const JOINT_GUARD_TIPS = [
         '打籃球前務必花 5 分鐘做「徒手臀橋 15 下＋側向滑步」，先喚醒臀肌，就能替膝蓋與下背分擔 30% 以上的急停衝擊力！',
-        '做寬握滑輪下拉時，橫桿拉至鎖骨上方即可，嚴禁拉到頸後，避免肩峰下夾擠引發舊傷復發。',
-        '操作腿推機（Leg Press）時，下放深度以「屁股與下背完全貼死椅墊、不捲起」為絕對底線，才能零壓力練腿。',
-        '執行死蟲式（Dead Bug）時，想像肚臍往地板壓扁，下背全程不可離開地面，這是最安全的天然護腰訓練。',
-        '深夜 22:00 打球場次體溫較低，前 10 分鐘先以中距離投籃與慢跑熱開膝關節，切勿一上場就全力起跳搶板。',
-        '啞鈴或滑輪側平舉時，手肘微彎、肩膀下沉不聳肩，用「手肘帶動」舉至與肩同高即可，精準雕刻肩中束又護肩。',
-        '久坐上課或使用電腦每 50 分鐘起身走動 3 分鐘，飯後散步 15 分鐘累積到 8,000 步，對膝蓋與腰椎最友善。'
+        '重訓全面避開槓鈴深蹲、傳統硬舉與槓鈴划船等脊椎軸向負重動作；改用胸靠式器械與腿推機，安全累積訓練量。',
+        '做寬握滑輪下拉時，橫桿拉至鎖骨上方即可，嚴禁拉到頸後，避免肩峰下夾擠引發肩膀舊傷復發。',
+        '操作腿推機（Leg Press）時，下放深度以「屁股與下背完全貼死椅墊、不捲起」為絕對底線，才能零壓力練出第四節耐力。',
+        '執行死蟲式（Dead Bug）時，想像肚臍往地板壓扁，下背全程不可離開地面，這是最安全的天然護腰核心訓練。',
+        '深夜 22:00–24:00 打球場次體溫較低，前 10 分鐘先以中距離投籃與慢跑熱開膝關節，切勿一上場就全力起跳搶板。',
+        '啞鈴或滑輪側平舉時，手肘微彎、肩膀下沉不聳肩，用「手肘帶動」舉至與肩同高即可，精準雕刻肩中束又護肩。'
       ];
 
       // =========================================================
-      // 2. 工具函式：日期、Toast、Canvas 圖片壓縮、安全剪貼簿
+      // 2. 工具函式
       // =========================================================
       function getTodayStr() {
         const now = new Date();
@@ -1228,12 +1448,9 @@
         setTimeout(() => {
           el.classList.add('opacity-0', '-translate-y-2');
           setTimeout(() => el.remove(), 300);
-        }, 3200);
+        }, 3500);
       }
 
-      /**
-       * 使用 document.execCommand('copy') 安全複製文字至剪貼簿（支援 iFrame 與手機瀏覽器）
-       */
       function copyTextSafely(text) {
         try {
           const textarea = document.createElement('textarea');
@@ -1253,9 +1470,6 @@
         }
       }
 
-      /**
-       * 使用 HTML5 Canvas 動態生成初始範例體態卡圖（不含靜態 base64 字串）
-       */
       function buildDemoPhysiqueCanvas(title, dateStr, weightStr, colorHex) {
         try {
           const canvas = document.createElement('canvas');
@@ -1297,12 +1511,12 @@
           ctx.fillText(title, 200, 335);
 
           ctx.fillStyle = '#f8fafc';
-          ctx.font = 'black 32px Inter, sans-serif';
+          ctx.font = 'bold 32px Inter, sans-serif';
           ctx.fillText(weightStr, 200, 378);
 
           ctx.fillStyle = '#94a3b8';
           ctx.font = '13px Inter, sans-serif';
-          ctx.fillText(`${dateStr} · 可上傳真實照片替換`, 200, 412);
+          ctx.fillText(`${dateStr} · 上傳真實照片自動替換`, 200, 412);
 
           return canvas.toDataURL('image/jpeg', 0.75);
         } catch (e) {
@@ -1311,9 +1525,9 @@
       }
 
       /**
-       * 上傳圖片自動透過 HTML5 Canvas 壓縮（最大寬度 600px, JPEG 0.7 品質）
+       * 使用 HTML5 Canvas 壓縮圖片（食物照片 max 800px / JPEG 0.8；體態照片 max 600px / JPEG 0.7）
        */
-      function compressUploadedImage(file, maxWidth = 600, quality = 0.7) {
+      function compressImageFile(file, maxWidth = 800, quality = 0.8) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = (ev) => {
@@ -1330,7 +1544,9 @@
               canvas.height = h;
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              const base64Data = dataUrl.split(',')[1];
+              resolve({ dataUrl, base64Data, mimeType: 'image/jpeg' });
             };
             img.onerror = () => reject(new Error('圖片解碼失敗'));
             img.src = ev.target.result;
@@ -1341,63 +1557,39 @@
       }
 
       // =========================================================
-      // 3. 狀態管理與 LocalStorage 持久化
+      // 3. 狀態管理與 URL Query 同步 (?steps=8000&weight=83.9)
       // =========================================================
       function createInitialState() {
         const today = getTodayStr();
-        const d1 = getOffsetDateStr(-14);
-        const d2 = getOffsetDateStr(-10);
-        const d3 = getOffsetDateStr(-6);
-        const d4 = getOffsetDateStr(-2);
+        const startDate = getOffsetDateStr(-7);
 
         return {
           theme: 'dark',
           activeTab: 'coach',
           activeWeekIndex: 0,
           selectedMode: 'normal',
-          dailyTargets: {
-            calories: 2000,
-            protein: 148,
-            carbs: 210,
-            fat: 55
-          },
+          geminiApiKey: '',
           weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
           weights: [
-            { id: 'w_init_1', date: d1, weight: 84.5, note: '計畫啟動日！設定 78.0 kg 目標' },
-            { id: 'w_init_2', date: d2, weight: 84.1, note: '早餐店改無糖豆漿＋水煮蛋' },
-            { id: 'w_init_3', date: d3, weight: 83.8, note: '完成 2 次晚間籃球＋復熱便當' },
-            { id: 'w_init_4', date: d4, weight: 83.6, note: '死蟲式核心強化，下背酸痛改善' }
+            { id: 'w_base_1', date: startDate, weight: 84.5, note: '初始基準體重（目標 78.0 kg）' }
           ],
+          stepsByDate: {
+            [today]: 5600
+          },
           foodLogsByDate: {
-            [today]: [
-              {
-                id: 'f_init_1',
-                time: '12:40',
-                name: '里肌肉蛋吐司(去美乃滋) + 無糖豆漿400ml + 水煮蛋',
-                calories: 560,
-                protein: 44,
-                carbs: 52,
-                fat: 18
-              }
-            ]
+            [today]: []
           },
           habitsByDate: {
-            [today]: { steps: false, water: true, protein: false, sleep: true }
+            [today]: { steps: false, water: false, protein: false, sleep: false }
           },
           physiqueRecords: [
             {
               id: 'p_init_1',
-              date: d1,
+              angle: '正面',
+              date: startDate,
               weight: 84.5,
-              note: '第 1 週起始基準：準備開始減脂與核心強化',
-              imageUrl: buildDemoPhysiqueCanvas('INITIAL · 起始基準', d1, '84.5 kg', '#f59e0b')
-            },
-            {
-              id: 'p_init_2',
-              date: d4,
-              weight: 83.6,
-              note: '第 2 週追蹤：戒含糖飲＋規律重訓，腰線開始收緊',
-              imageUrl: buildDemoPhysiqueCanvas('LATEST · 最新進度', d4, '83.6 kg', '#10b981')
+              note: '第 1 週起始基準（84.5 kg）',
+              imageUrl: buildDemoPhysiqueCanvas('INITIAL · 起始基準', startDate, '84.5 kg', '#f59e0b')
             }
           ],
           completedSets: {},
@@ -1420,11 +1612,11 @@
           return {
             ...base,
             ...parsed,
-            dailyTargets: { ...base.dailyTargets, ...(parsed.dailyTargets || {}) },
             weeks: Array.isArray(parsed.weeks) && parsed.weeks.length > 0 ? parsed.weeks : base.weeks,
-            weights: Array.isArray(parsed.weights) ? parsed.weights : base.weights,
+            weights: Array.isArray(parsed.weights) && parsed.weights.length > 0 ? parsed.weights : base.weights,
             physiqueRecords: Array.isArray(parsed.physiqueRecords) ? parsed.physiqueRecords : base.physiqueRecords,
             foodLogsByDate: parsed.foodLogsByDate || base.foodLogsByDate,
+            stepsByDate: parsed.stepsByDate || base.stepsByDate,
             habitsByDate: parsed.habitsByDate || base.habitsByDate
           };
         } catch (err) {
@@ -1436,8 +1628,12 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
         } catch (err) {
-          showToast('手機瀏覽器儲存空間不足，建議先刪除較舊的體態照片', 'error');
+          showToast('手機瀏覽器儲存空間已滿，建議先刪除較舊的體態照片', 'error');
         }
+      }
+
+      function getEffectiveApiKey() {
+        return (state.geminiApiKey || '').trim() || ENV_API_KEY;
       }
 
       function getActiveWeek() {
@@ -1453,17 +1649,264 @@
         return sorted[sorted.length - 1];
       }
 
+      /**
+       * 支援 iOS 捷徑 URL Query 參數自動同步 (?steps=8000&weight=83.9)，寫入後自動清除網址參數
+       */
+      function processUrlQuerySync() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const stepsParam = params.get('steps');
+          const weightParam = params.get('weight');
+          let syncedParts = [];
+          const today = getTodayStr();
+
+          if (stepsParam !== null && stepsParam !== '') {
+            const parsedSteps = Math.round(Number(stepsParam));
+            if (!isNaN(parsedSteps) && parsedSteps >= 0) {
+              state.stepsByDate[today] = parsedSteps;
+              if (parsedSteps >= 7500) {
+                if (!state.habitsByDate[today]) state.habitsByDate[today] = {};
+                state.habitsByDate[today].steps = true;
+              }
+              syncedParts.push(`步數 ${parsedSteps.toLocaleString()} 步`);
+            }
+          }
+
+          if (weightParam !== null && weightParam !== '') {
+            const parsedWeight = parseFloat(weightParam);
+            if (!isNaN(parsedWeight) && parsedWeight >= 35 && parsedWeight <= 250) {
+              const existingIdx = state.weights.findIndex((w) => w.date === today);
+              if (existingIdx >= 0) {
+                state.weights[existingIdx].weight = parsedWeight;
+              } else {
+                state.weights.push({
+                  id: 'w_shortcut_' + Date.now(),
+                  date: today,
+                  weight: parsedWeight,
+                  note: 'iOS 健康捷徑自動同步'
+                });
+              }
+              syncedParts.push(`體重 ${parsedWeight.toFixed(1)} kg`);
+            }
+          }
+
+          if (syncedParts.length > 0) {
+            saveState();
+            const cleanUrl = window.location.origin + window.location.pathname + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+            setTimeout(() => {
+              showToast(`📱 已從 iOS 捷徑自動同步：${syncedParts.join('、')}`);
+            }, 300);
+          }
+        } catch (err) {}
+      }
+
       // =========================================================
-      // 4. 主題與分頁切換邏輯
+      // 4. Gemini API 呼叫引擎（含指數退避重試）
+      // =========================================================
+      async function callGeminiWithRetry(modelName, payload, apiKey, maxRetries = 3) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        let delay = 1000;
+
+        for (let i = 0; i <= maxRetries; i++) {
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+              return await res.json();
+            }
+
+            const errData = await res.json().catch(() => ({}));
+            const errMsg = errData?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 400 || res.status === 401 || res.status === 403) {
+              throw new Error(`API 金鑰無效或權限不足 (${errMsg})`);
+            }
+            if (i === maxRetries) throw new Error(errMsg);
+          } catch (err) {
+            if (i === maxRetries || err.message.includes('API 金鑰')) throw err;
+          }
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+
+      // =========================================================
+      // 5. AI 拍照 / 上傳食物營養估算模組 (Gemini Vision API)
+      // =========================================================
+      let pendingFoodImage = null;
+
+      async function handleFoodImageSelected(file) {
+        if (!file) return;
+        try {
+          // 客戶端 HTML5 Canvas 自動壓縮至最大寬度 800px, JPEG 0.8
+          const compressed = await compressImageFile(file, 800, 0.8);
+          pendingFoodImage = compressed;
+
+          const previewImg = document.getElementById('food-preview-img');
+          const placeholder = document.getElementById('food-preview-placeholder');
+          const clearBtn = document.getElementById('btn-clear-food-photo');
+
+          previewImg.src = compressed.dataUrl;
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          clearBtn.classList.remove('hidden');
+
+          showToast('照片已壓縮就緒！可補充備註或點擊「AI 自動估算」');
+        } catch (err) {
+          showToast('圖片處理失敗，請重新拍攝或選擇其他照片', 'error');
+        }
+      }
+
+      function clearPendingFoodPhoto() {
+        pendingFoodImage = null;
+        document.getElementById('input-food-camera').value = '';
+        document.getElementById('input-food-gallery').value = '';
+        document.getElementById('food-preview-img').src = '';
+        document.getElementById('food-preview-img').classList.add('hidden');
+        document.getElementById('food-preview-placeholder').classList.remove('hidden');
+        document.getElementById('btn-clear-food-photo').classList.add('hidden');
+
+        document.getElementById('ai-food-result-card').classList.add('hidden');
+        document.getElementById('ai-food-loading-state').classList.add('hidden');
+        document.getElementById('ai-food-empty-state').classList.remove('hidden');
+      }
+
+      async function analyzeFoodPhotoWithGemini() {
+        if (!pendingFoodImage) {
+          showToast('請先拍攝或從相簿選擇一張食物照片！', 'warning');
+          return;
+        }
+
+        const apiKey = getEffectiveApiKey();
+        if (!apiKey) {
+          const inlineBox = document.getElementById('inline-api-key-box');
+          inlineBox.classList.remove('hidden');
+          document.getElementById('inline-api-key-input').focus();
+          showToast('請先貼上免費的 Gemini API Key 以啟用拍照估算', 'warning');
+          return;
+        }
+
+        const note = document.getElementById('input-food-ai-note').value.trim();
+        const btn = document.getElementById('btn-analyze-food-photo');
+        const iconEl = document.getElementById('analyze-food-icon');
+        const labelEl = document.getElementById('analyze-food-label');
+
+        const emptyState = document.getElementById('ai-food-empty-state');
+        const loadingState = document.getElementById('ai-food-loading-state');
+        const resultCard = document.getElementById('ai-food-result-card');
+
+        const todayLogs = state.foodLogsByDate[getTodayStr()] || [];
+        const calUsed = todayLogs.reduce((s, x) => s + Number(x.calories || 0), 0);
+        const proUsed = todayLogs.reduce((s, x) => s + Number(x.protein || 0), 0);
+        const remCal = DAILY_TARGETS.calories - calUsed;
+        const remPro = Math.max(0, DAILY_TARGETS.protein - proUsed).toFixed(1);
+
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+        iconEl.textContent = '⏳';
+        labelEl.textContent = 'AI 正在估算營養成分...';
+
+        emptyState.classList.add('hidden');
+        resultCard.classList.add('hidden');
+        loadingState.classList.remove('hidden');
+
+        const promptText = `你是一位專業運動營養師，負責協助一位 22 歲男性（179.8 cm，從 84.5 kg 減脂至 78.0 kg，每日減脂配額 2,000 kcal、蛋白質 148g、碳水 220g、脂肪 58g，每週打晚間籃球與 2 次護腰重訓）進行外食與餐點熱量估算。
+請仔細辨識這張食物照片中的餐點內容、份量與台灣常見烹調油脂（淋醬、美乃滋、油炸或拌炒油脂）。
+${note ? `【用戶補充進食細節】：${note}（請務必依此扣減或調整實際攝取量！）` : ''}
+【用戶今日剩餘配額】：剩餘熱量 ${remCal} kcal、還需蛋白質 ${remPro} g。
+
+請嚴格回傳符合 JSON Schema 的繁體中文分析結果：
+- foodName：食物名稱（簡潔明確，若有扣減份量請標註如「半碗飯」或「去皮」）
+- portion：估算實際進食份量描述（例如「約 420g / 1 份」）
+- calories：估算總熱量整數（kcal）
+- protein：估算蛋白質克數（g）
+- carbs：估算碳水化合物克數（g）
+- fat：估算脂肪克數（g）
+- warning：若此餐有隱藏高油脂、醬汁高熱量或高鈉水腫風險，簡短指出（30字內；若無明顯地雷可留空字串 ""）
+- tip：結合他今日剩餘的 ${remCal} kcal 與 ${remPro}g 蛋白質額度，給出 45–75 字具體下一餐搭配或補蛋白建議。`;
+
+        const payload = {
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: promptText },
+                {
+                  inlineData: {
+                    mimeType: pendingFoodImage.mimeType,
+                    data: pendingFoodImage.base64Data
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                foodName: { type: 'STRING' },
+                portion: { type: 'STRING' },
+                calories: { type: 'NUMBER' },
+                protein: { type: 'NUMBER' },
+                carbs: { type: 'NUMBER' },
+                fat: { type: 'NUMBER' },
+                warning: { type: 'STRING' },
+                tip: { type: 'STRING' }
+              },
+              required: ['foodName', 'portion', 'calories', 'protein', 'carbs', 'fat', 'warning', 'tip']
+            }
+          }
+        };
+
+        try {
+          const data = await callGeminiWithRetry('gemini-2.5-flash', payload, apiKey);
+          const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawJsonText) throw new Error('AI 未回傳有效辨識資料');
+
+          const parsed = JSON.parse(rawJsonText);
+
+          document.getElementById('res-ai-food-name').value = parsed.foodName || 'AI 辨識餐點';
+          document.getElementById('res-ai-portion-badge').textContent = parsed.portion || '約 1 份';
+          document.getElementById('res-ai-cal').value = Math.round(Number(parsed.calories) || 0);
+          document.getElementById('res-ai-pro').value = Math.round((Number(parsed.protein) || 0) * 10) / 10;
+          document.getElementById('res-ai-carb').value = Math.round((Number(parsed.carbs) || 0) * 10) / 10;
+          document.getElementById('res-ai-fat').value = Math.round((Number(parsed.fat) || 0) * 10) / 10;
+          document.getElementById('res-ai-coach-tip').textContent = parsed.tip || '建議搭配無糖豆漿或乳清補足今日 148g 蛋白質目標。';
+
+          const warnBox = document.getElementById('res-ai-warning-box');
+          if (parsed.warning && parsed.warning.trim()) {
+            document.getElementById('res-ai-warning-text').textContent = parsed.warning.trim();
+            warnBox.classList.remove('hidden');
+          } else {
+            warnBox.classList.add('hidden');
+          }
+
+          loadingState.classList.add('hidden');
+          resultCard.classList.remove('hidden');
+          showToast('AI 已完成食物營養估算！確認或微調數值後即可寫入紀錄');
+        } catch (err) {
+          loadingState.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          showToast(`AI 辨識失敗：${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+          iconEl.textContent = '✨';
+          labelEl.textContent = 'AI 自動估算熱量與營養素';
+        }
+      }
+
+      // =========================================================
+      // 6. 主題與分頁切換邏輯
       // =========================================================
       function applyTheme(theme) {
         state.theme = theme;
-        const htmlEl = document.documentElement;
-        if (theme === 'dark') {
-          htmlEl.classList.add('dark');
-        } else {
-          htmlEl.classList.remove('dark');
-        }
+        document.documentElement.classList.toggle('dark', theme === 'dark');
         saveState();
       }
 
@@ -1471,7 +1914,6 @@
         state.activeTab = tabName;
         saveState();
 
-        // 桌面版頂部標籤樣式
         document.querySelectorAll('.desktop-tab-btn').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
@@ -1479,7 +1921,6 @@
             : 'desktop-tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800/80';
         });
 
-        // 手機版底部導覽樣式
         document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
@@ -1487,7 +1928,6 @@
             : 'mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold transition text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
         });
 
-        // 切換面板顯示
         document.querySelectorAll('.tab-panel').forEach((panel) => {
           panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
         });
@@ -1498,7 +1938,7 @@
       }
 
       // =========================================================
-      // 5. TAB 1 渲染：今日教練 (進度卡、5模式、動態食譜時間軸、AI)
+      // 7. TAB 1 渲染：今日教練
       // =========================================================
       function renderCoachTab() {
         const latest = getLatestWeightEntry();
@@ -1526,7 +1966,7 @@
         }
 
         document.getElementById('coach-remaining-kg').textContent = remaining > 0
-          ? `距離目標還差 ${remaining.toFixed(1)} kg`
+          ? `距離 78.0 kg 還差 ${remaining.toFixed(1)} kg`
           : '🎉 恭喜達成 78.0 kg 目標！';
 
         document.getElementById('coach-weeks-left').textContent = `${weeksLeft} 週`;
@@ -1534,12 +1974,32 @@
         document.getElementById('coach-progress-pct').textContent = `${pct.toFixed(1)}%`;
         document.getElementById('coach-progress-bar').style.width = `${pct}%`;
 
-        // 今日日期顯示
+        // 同步今日熱量、蛋白質與步數小卡
+        const today = getTodayStr();
+        const logs = state.foodLogsByDate[today] || [];
+        const calUsed = Math.round(logs.reduce((s, i) => s + Number(i.calories || 0), 0));
+        const proUsed = Math.round(logs.reduce((s, i) => s + Number(i.protein || 0), 0) * 10) / 10;
+
+        document.getElementById('coach-cal-used').textContent = calUsed.toLocaleString();
+        const calRem = DAILY_TARGETS.calories - calUsed;
+        document.getElementById('coach-cal-rem').textContent = calRem >= 0 ? `剩 ${calRem.toLocaleString()}` : `超 ${Math.abs(calRem)}`;
+        document.getElementById('coach-cal-bar').style.width = `${Math.min(100, (calUsed / DAILY_TARGETS.calories) * 100)}%`;
+
+        document.getElementById('coach-pro-used').textContent = proUsed;
+        const proRem = Math.round((DAILY_TARGETS.protein - proUsed) * 10) / 10;
+        document.getElementById('coach-pro-rem').textContent = proRem > 0 ? `還需 ${proRem}g` : '已達標 ✓';
+        document.getElementById('coach-pro-bar').style.width = `${Math.min(100, (proUsed / DAILY_TARGETS.protein) * 100)}%`;
+
+        const stepsUsed = Number(state.stepsByDate[today] || 0);
+        const stepsPct = Math.round((stepsUsed / DAILY_STEPS_GOAL) * 100);
+        document.getElementById('coach-steps-used').textContent = stepsUsed.toLocaleString();
+        document.getElementById('coach-steps-pct').textContent = `${stepsPct}%`;
+        document.getElementById('coach-steps-bar').style.width = `${Math.min(100, stepsPct)}%`;
+
         const now = new Date();
         const weekDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-        document.getElementById('today-date-badge').textContent = `📅 ${getTodayStr()} (${weekDays[now.getDay()]})`;
+        document.getElementById('today-date-badge').textContent = `📅 ${today} (${weekDays[now.getDay()]})`;
 
-        // 5 種行程模式按鈕樣式
         document.querySelectorAll('.mode-pill').forEach((btn) => {
           const isSelected = btn.dataset.mode === state.selectedMode;
           btn.className = isSelected
@@ -1547,7 +2007,6 @@
             : 'mode-pill p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 hover:border-slate-300 dark:hover:border-slate-700 text-left transition flex flex-col justify-between gap-1.5';
         });
 
-        // 動態連動本週食譜的時間軸
         const activeWeek = getActiveWeek();
         const b1 = activeWeek.bentos[0] || { name: '高蛋白微波備餐便當', calories: 590, protein: 46 };
         const b2 = activeWeek.bentos[1] || b1;
@@ -1558,46 +2017,46 @@
 
         const timelinesByMode = {
           normal: {
-            heading: '一般訓練/休息日｜進食與活動時間軸',
-            water: '2,500 ml（白天每小時約 250 ml，睡前 1.5 小時減少飲水）',
+            heading: '一般作息日｜進食與活動時間軸',
+            water: '2,500 ml（白天每小時約 250 ml，飯後散步 15 分鐘累積步數）',
             slots: [
-              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌肉蛋吐司（去美乃滋）＋400ml 無糖豆漿＋水煮蛋 1 顆（約 560 kcal / P:44g）。' },
-              { time: '16:30 – 17:30', title: '下午防暴食輕食', desc: '無糖高纖豆漿 1 瓶 ＋ 茶葉蛋 1–2 顆，穩定血糖避免晚餐過餓。' },
+              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌蛋吐司（去美乃滋）＋無糖豆漿＋水煮蛋 1 顆（520 kcal / P:42g），避開鐵板麵與大冰奶。' },
+              { time: '16:30 – 17:30', title: '下午超商防暴食點心', desc: '無糖高纖豆漿 1 瓶 ＋ 茶葉蛋 2 顆（280 kcal / P:27g），穩定血糖避免晚餐過度飢餓。' },
               { time: '19:30 – 20:30', title: `第二餐（${activeWeek.title}微波便當）`, desc: `推薦復熱「${featuredBento.name}」（${featuredBento.calories} kcal / P:${featuredBento.protein}g），微波 2 分半即可開動。` }
             ]
           },
           ball_early: {
-            heading: '18:30–22:00 晚間打球｜早場拆餐時間軸',
+            heading: '晚間打球日 18:30–22:00｜早場拆餐時間軸',
             water: '2,800 ml（賽前 1h 喝 400ml，場邊每節補 150ml，賽後補 500ml）',
             slots: [
-              { time: '12:30 – 13:00', title: '第一餐（早餐店高蛋白）', desc: '少油鮪魚蛋餅＋400ml 無糖豆漿＋荷包蛋，白天先穩拿 40g 蛋白質。' },
-              { time: '17:00 – 17:20', title: '賽前能量輕食（防胃痛關鍵）', desc: '香蕉 1 根 ＋ 400ml 無糖豆漿（270 kcal / P:15g），快速補充肝醣且腸胃零負擔。' },
-              { time: '22:15 – 22:45', title: `賽後修復正餐（${activeWeek.title}便當）`, desc: `運動後肌肉吸收力最強！立刻復熱「${featuredBento.name}」（${featuredBento.calories} kcal / P:${featuredBento.protein}g），營養優先修補肌肉不囤脂。` }
+              { time: '12:30 – 13:00', title: '第一餐（早餐店高蛋白）', desc: '鮪魚蛋餅（少油）＋無糖豆漿＋荷包蛋（510 kcal / P:39g），白天先穩拿近 40g 蛋白質。' },
+              { time: '17:00 – 17:20', title: '賽前香蕉／豆漿輕食（防胃痛關鍵）', desc: '香蕉 1 根 ＋ 400ml 無糖豆漿（270 kcal / P:15g），快速補充肝醣且跑步急停不胃痛。' },
+              { time: '22:15 – 22:45', title: `賽後復熱正餐（${activeWeek.title}微波便當）`, desc: `運動後肌肉吸收力最強！立刻復熱「${featuredBento.name}」（${featuredBento.calories} kcal / P:${featuredBento.protein}g），營養優先修補肌肉不囤脂。` }
             ]
           },
           ball_late: {
-            heading: '22:00–24:00 深夜打球｜夜場高續航時間軸',
+            heading: '深夜打球日 22:00–24:00｜夜場高續航時間軸',
             water: '2,800 ml（19:00 前先喝足 1,800ml，深夜場邊帶 1,000ml 水壺小口補水）',
             slots: [
-              { time: '13:00 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌肉蛋吐司＋400ml 無糖豆漿＋水煮蛋，穩住下午精神與蛋白質額度。' },
-              { time: '18:45 – 19:15', title: `賽前 3 小時完整正餐（${activeWeek.title}便當）`, desc: `復熱「${b2.name}」（${b2.calories} kcal / P:${b2.protein}g），距離 22:00 開打剛好完全消化轉化為爆發力。` },
-              { time: '00:15 – 00:30', title: '賽後液態低脂修復（助眠版）', desc: '乳清蛋白 1 份（或無糖豆漿）＋茶葉蛋 1 顆（195 kcal / P:31g），好吸收不影響凌晨入睡。' }
+              { time: '13:00 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌蛋吐司（去美乃滋）＋無糖豆漿＋水煮蛋（520 kcal / P:42g），穩住下午精神與蛋白質額度。' },
+              { time: '19:00 – 19:30', title: `賽前 3 小時完整正餐（${activeWeek.title}微波便當）`, desc: `復熱「${b2.name}」（${b2.calories} kcal / P:${b2.protein}g），距離 22:00 開打剛好完全消化轉化為場上爆發力。` },
+              { time: '00:15 – 00:30', title: '賽後液態乳清／豆漿修復（助眠版）', desc: '乳清蛋白 1 份 ＋ 香蕉 1 根（230 kcal / P:25g），好吸收不增加腸胃負擔，避免影響凌晨睡眠。' }
             ]
           },
           gym_a: {
-            heading: '健身房 Day A (上半身線條)｜訓前訓後安排',
-            water: '2,600 ml（重訓每完成 2 組補充 2–3 口水，維持肌肉泵感）',
+            heading: '健身房 Day A (上半身線條 ＋ 核心抗痛)｜訓前訓後安排',
+            water: '2,600 ml（重訓每完成 2 組補充 2–3 口水，維持肩背泵感）',
             slots: [
-              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌肉蛋吐司＋400ml 無糖豆漿＋水煮蛋，提供訓練前基礎胺基酸。' },
-              { time: '訓練前 45–60 分', title: '訓前碳水啟動', desc: '香蕉 1 根或半份冰心地瓜，讓胸靠划船與滑輪側平舉更有力。' },
-              { time: '訓練後 1 小時內', title: `增肌修復便當（${activeWeek.title}）`, desc: `復熱「${b1.name}」（${b1.calories} kcal / P:${b1.protein}g），最大化肩背肌肉合成。` }
+              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '里肌蛋吐司＋無糖豆漿＋水煮蛋（520 kcal / P:42g），提供訓練前基礎胺基酸。' },
+              { time: '訓練前 45–60 分', title: '訓前碳水啟動', desc: '超商無糖豆漿＋茶葉蛋或香蕉 1 根，讓胸靠式划船與滑輪側平舉更有力。' },
+              { time: '訓練後 1 小時內', title: `增肌修復便當（${activeWeek.title}）`, desc: `復熱「${b1.name}」（${b1.calories} kcal / P:${b1.protein}g），最大化肩中束與背闊肌線條合成。` }
             ]
           },
           gym_b: {
-            heading: '健身房 Day B (下肢耐力)｜訓前訓後安排',
-            water: '2,800 ml（15 下高密度耐力排汗量大，務必隨身攜帶水壺）',
+            heading: '健身房 Day B (下肢耐力 ＋ 球場穩定)｜訓前訓後安排',
+            water: '2,800 ml（腿推機 15 下休 60 秒排汗量大，務必隨身攜帶水壺）',
             slots: [
-              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '少油鮪魚蛋餅＋400ml 無糖豆漿＋荷包蛋，儲備下肢耐力所需肝醣。' },
+              { time: '12:30 – 13:30', title: '第一餐（早餐店高蛋白）', desc: '鮪魚蛋餅（少油）＋無糖豆漿＋荷包蛋（510 kcal / P:39g），儲備下肢肌耐力所需肝醣。' },
               { time: '訓練前 60 分鐘', title: '訓前能量補給', desc: '香蕉 1 根 ＋ 400ml 無糖豆漿，應付 15 下/組休 60 秒的高密度腿推課表。' },
               { time: '訓練後 1 小時內', title: `下肢修復便當（${activeWeek.title}）`, desc: `復熱「${b2.name}」（${b2.calories} kcal / P:${b2.protein}g），大肌群修復讓隔天打球腳步依然輕盈。` }
             ]
@@ -1618,20 +2077,15 @@
           </div>
         `).join('');
 
-        // 每日輪替關節護具提示卡
-        const guardTip = JOINT_GUARD_TIPS[dayOfMonth % JOINT_GUARD_TIPS.length];
-        document.getElementById('coach-joint-guard-text').textContent = guardTip;
-
-        // 習慣打卡渲染
+        document.getElementById('coach-joint-guard-text').textContent = JOINT_GUARD_TIPS[dayOfMonth % JOINT_GUARD_TIPS.length];
         renderHabits();
 
-        // 若當日當模式已有 AI 快取建議則顯示
-        const cacheKey = `${getTodayStr()}_${state.selectedMode}`;
+        const cacheKey = `${today}_${state.selectedMode}`;
         if (state.aiCache && state.aiCache[cacheKey]) {
           document.getElementById('ai-coach-output').innerHTML = `
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                <span>🤖 AI 教練即時微調診斷（${escapeHtml(state.aiCache[cacheKey].time)}）</span>
+                <span>🤖 教練即時微調診斷（${escapeHtml(state.aiCache[cacheKey].time)}）</span>
               </div>
               <p class="whitespace-pre-line">${escapeHtml(state.aiCache[cacheKey].text)}</p>
             </div>
@@ -1654,124 +2108,138 @@
         document.getElementById('coach-habit-pct').textContent = `${Math.round((done / keys.length) * 100)}%`;
       }
 
-      // =========================================================
-      // 6. Gemini API 整合：AI 教練即時微調建議（含指數退避與離線備援）
-      // =========================================================
-      async function fetchWithRetry(url, options, maxRetries = 3) {
-        let delay = 1000;
-        for (let i = 0; i <= maxRetries; i++) {
-          try {
-            const res = await fetch(url, options);
-            if (res.ok) return await res.json();
-            if (i === maxRetries) throw new Error(`HTTP ${res.status}`);
-          } catch (err) {
-            if (i === maxRetries) throw err;
-          }
-          await new Promise((r) => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-
+      /**
+       * AI 教練即時微調建議（有 API Key 時呼叫 Gemini；未設定時執行內建智慧規則引擎演算）
+       */
       async function requestAICoachAdvice() {
         const btn = document.getElementById('btn-ai-coach');
         const iconEl = document.getElementById('ai-btn-icon');
         const labelEl = document.getElementById('ai-btn-label');
-        const outEl = document.getElementById('ai-coach-output');
 
         const latestWeight = getLatestWeightEntry().weight;
-        const todayLogs = state.foodLogsByDate[getTodayStr()] || [];
-        const calUsed = todayLogs.reduce((s, item) => s + Number(item.calories || 0), 0);
-        const proUsed = todayLogs.reduce((s, item) => s + Number(item.protein || 0), 0);
-        const targetCal = state.dailyTargets.calories;
-        const targetPro = state.dailyTargets.protein;
+        const today = getTodayStr();
+        const todayLogs = state.foodLogsByDate[today] || [];
+        const calUsed = Math.round(todayLogs.reduce((s, item) => s + Number(item.calories || 0), 0));
+        const proUsed = Math.round(todayLogs.reduce((s, item) => s + Number(item.protein || 0), 0) * 10) / 10;
+        const stepsUsed = Number(state.stepsByDate[today] || 0);
+        const remCal = DAILY_TARGETS.calories - calUsed;
+        const remPro = Math.max(0, DAILY_TARGETS.protein - proUsed).toFixed(1);
         const activeWeek = getActiveWeek();
         const modeHeading = document.getElementById('coach-mode-heading').textContent;
+
+        const apiKey = getEffectiveApiKey();
+
+        // 內建智慧規則備援（無 API Key 時依然提供精準個人化演算建議）
+        if (!apiKey) {
+          let mealAdvice = '';
+          if (remPro > 80) {
+            mealAdvice = `你今天還需要 ${remPro}g 蛋白質，建議接下來的餐次務必包含 1 份「${activeWeek.bentos[0].name}」（46g 蛋白質）再加上超商無糖豆漿＋2 顆茶葉蛋（27g 蛋白質），才能穩穩達標不掉肌肉。`;
+          } else if (remPro > 30) {
+            mealAdvice = `目前剩餘 ${remCal} kcal 與 ${remPro}g 蛋白質，剛好能完整吃下一份「${activeWeek.bentos[1].name}」或「乳清＋豆漿」完美收尾！`;
+          } else {
+            mealAdvice = `今天蛋白質已接近滿標（剩 ${remPro}g），若還有 ${Math.max(0, remCal)} kcal 額度，晚餐以燙青菜、毛豆或半碗飯補充膳食纖維與肝醣即可。`;
+          }
+
+          let modeAdvice = '';
+          if (state.selectedMode.startsWith('ball')) {
+            modeAdvice = '打球前務必花 5 分鐘做徒手臀橋與髖關節繞環，啟動臀肌來分擔膝蓋與下背的急停壓力。';
+          } else if (state.selectedMode.startsWith('gym')) {
+            modeAdvice = '重訓組間休息請嚴格控制在 45–60 秒提升耐力，所有動作保持下背緊貼椅背或地面不代償。';
+          } else {
+            modeAdvice = `今日目前累積 ${stepsUsed.toLocaleString()} 步，飯後散步 15 分鐘即可輕鬆突破 7,500 步門檻。`;
+          }
+
+          const fallbackText = `【當前體重 ${latestWeight} kg｜剩餘 ${remCal} kcal / 缺口 ${remPro}g 蛋白質】\n${mealAdvice}\n🛡️ 關節提醒：${modeAdvice}`;
+          const cacheKey = `${today}_${state.selectedMode}`;
+          state.aiCache[cacheKey] = {
+            text: fallbackText,
+            time: new Date().toTimeString().slice(0, 5)
+          };
+          saveState();
+          renderCoachTab();
+          showToast('已根據今日剩餘額度生成個人化微調建議！');
+          return;
+        }
 
         btn.disabled = true;
         btn.classList.add('opacity-70');
         iconEl.textContent = '⏳';
-        labelEl.textContent = 'AI 教練診斷中...';
+        labelEl.textContent = 'AI 教練分析中...';
 
-        const systemInstruction = `你是「FitTrack 78」的專屬運動營養與体態教練。客戶為 22 歲男性、179.8 cm、初始 84.5 kg、目標 78.0 kg，有下背酸痛與膝蓋/肩膀舊傷史，晚睡晚起，打晚間籃球與每週 2 次護腰重訓。請用繁體中文給出 130-160 字具體、溫暖且可立即執行的今日微調建議，包含剩餘熱量蛋白質分配與關節保護提醒，直接輸出段落文字即可。`;
+        const systemInstruction = `你是「FitTrack 78」的專屬運動營養與體態教練。客戶為 22 歲男性、179.8 cm、初始 84.5 kg、目標 78.0 kg（每週穩健減 0.65 kg），每日配額 2,000 kcal / 蛋白質 148g / 碳水 220g / 脂肪 58g。有下背酸痛與膝蓋、肩膀舊傷史，晚睡晚起，打晚間籃球與每週 2 次護腰重訓。請用繁體中文給出 130-160 字具體、溫暖且可立即執行的今日微調建議，包含剩餘熱量蛋白質分配、步數提醒與下背/膝蓋保護提示。`;
 
-        const userQuery = `目前最新體重：${latestWeight} kg（距離 78.0 kg 還差 ${Math.max(0, latestWeight - 78.0).toFixed(1)} kg）。
-目前課表週次：${activeWeek.title}（${activeWeek.subtitle}）。
+        const userQuery = `目前最新體重：${latestWeight} kg（距離 78.0 kg 還差 ${Math.max(0, latestWeight - TARGET_WEIGHT).toFixed(1)} kg）。
+目前執行週次：${activeWeek.title}（${activeWeek.subtitle}）。
 今日行程模式：${modeHeading}。
-今日已攝取熱量：${calUsed} / ${targetCal} kcal（剩餘 ${targetCal - calUsed} kcal）。
-今日已攝取蛋白質：${proUsed.toFixed(1)} / ${targetPro} g（還需 ${Math.max(0, targetPro - proUsed).toFixed(1)} g）。
+今日已攝取熱量：${calUsed} / 2,000 kcal（剩餘 ${remCal} kcal）。
+今日已攝取蛋白質：${proUsed} / 148 g（還需 ${remPro} g）。
+今日目前步數：${stepsUsed} / 7,500–8,000 步。
 請給我今天的具體微調策略！`;
 
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
         try {
-          const data = await fetchWithRetry(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: userQuery }] }],
-              systemInstruction: { parts: [{ text: systemInstruction }] }
-            })
-          });
+          const data = await callGeminiWithRetry('gemini-2.5-flash', {
+            contents: [{ parts: [{ text: userQuery }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] }
+          }, apiKey);
 
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!text) throw new Error('Empty AI text');
 
-          const cacheKey = `${getTodayStr()}_${state.selectedMode}`;
+          const cacheKey = `${today}_${state.selectedMode}`;
           state.aiCache[cacheKey] = {
             text: text.trim(),
             time: new Date().toTimeString().slice(0, 5)
           };
           saveState();
           renderCoachTab();
-          showToast('AI 教練已生成最新個人化微調建議！');
+          showToast('Gemini AI 教練已生成今日專屬微調建議！');
         } catch (err) {
-          const remCal = targetCal - calUsed;
-          const remPro = Math.max(0, targetPro - proUsed).toFixed(0);
-          const fallbackMsg = `目前體重 ${latestWeight} kg 進度非常穩健！今天你還剩下 ${remCal} kcal 與 ${remPro}g 蛋白質額度，建議優先從「${activeWeek.title}」的微波便當或無糖豆漿、乳清把蛋白質補齊，就能守住肌肉不復胖。執行「${modeHeading}」時記得先啟動臀肌與核心，下背保持微收不代償，穩穩推進就能順利達成 78 公斤！`;
-
-          outEl.innerHTML = `
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400">⚡ 教練即時運算微調建議</div>
-              <p>${escapeHtml(fallbackMsg)}</p>
-            </div>
-          `;
-          showToast('已根據你今日的熱量與蛋白質缺口生成建議', 'warning');
+          showToast(`AI 連線異常：${err.message}`, 'error');
         } finally {
           btn.disabled = false;
           btn.classList.remove('opacity-70');
           iconEl.textContent = '✨';
-          labelEl.textContent = '分析今日進度並生成建議';
+          labelEl.textContent = '生成今日教練微調建議';
         }
       }
 
       // =========================================================
-      // 7. TAB 2 渲染：熱量飲食與 BMR/TDEE 計算機
+      // 8. TAB 2 渲染：熱量飲食與 7 組專屬餐點
       // =========================================================
       function renderNutritionTab() {
         const activeWeek = getActiveWeek();
         document.getElementById('nut-synced-week-badge').textContent = `${activeWeek.title}菜單`;
 
-        const targets = state.dailyTargets;
-        document.getElementById('target-summary-label').textContent = `${targets.calories.toLocaleString()} kcal · 蛋白質 ${targets.protein}g`;
+        const hasKey = Boolean(getEffectiveApiKey());
+        document.getElementById('ai-scanner-key-badge').textContent = hasKey ? 'API Key 已就緒 ✓' : '設定 Gemini API Key';
+        document.getElementById('api-status-dot').className = hasKey
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
+          : 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
 
-        // 合併本週 3 款便當 + 4 款固定外食/賽前賽後補給
-        const combinedMeals = [
-          ...activeWeek.bentos.map((b) => ({
+        if (hasKey) {
+          document.getElementById('inline-api-key-box').classList.add('hidden');
+        }
+
+        // 組合 7 組專屬一鍵快速餐點（1,2,3 固定外食 ＋ 4,5,6 本週微波便當 ＋ 7 賽後修復）
+        const sevenPresets = [
+          STATIC_FOUR_PRESETS[0],
+          STATIC_FOUR_PRESETS[1],
+          STATIC_FOUR_PRESETS[2],
+          ...activeWeek.bentos.map((b, idx) => ({
             id: b.id,
-            tag: `${activeWeek.title} · ${b.tag}`,
+            tag: `${idx + 4}｜${b.tag}`,
             color: 'emerald',
             name: b.name,
             calories: b.calories,
             protein: b.protein,
-            carbs: b.carbs || 60,
+            carbs: b.carbs || 58,
             fat: b.fat || 15
           })),
-          ...STATIC_SNACK_MEALS
+          STATIC_FOUR_PRESETS[3]
         ];
 
         const quickGrid = document.getElementById('quick-add-meals-grid');
-        quickGrid.innerHTML = combinedMeals.map((m) => {
+        quickGrid.innerHTML = sevenPresets.map((m) => {
           const badgeClass = m.color === 'amber'
             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
             : m.color === 'sky'
@@ -1797,7 +2265,6 @@
           `;
         }).join('');
 
-        // 統計今日已吃總量
         const today = getTodayStr();
         const logs = state.foodLogsByDate[today] || [];
         const sums = logs.reduce((acc, item) => {
@@ -1808,55 +2275,57 @@
           return acc;
         }, { cal: 0, pro: 0, carb: 0, fat: 0 });
 
-        updateMacroUI('cal', sums.cal, targets.calories, 'kcal', false);
-        updateMacroUI('pro', sums.pro, targets.protein, 'g', true);
-        updateMacroUI('carb', sums.carb, targets.carbs, 'g', false);
-        updateMacroUI('fat', sums.fat, targets.fat, 'g', false);
+        updateMacroUI('cal', sums.cal, DAILY_TARGETS.calories, 'kcal', false);
+        updateMacroUI('pro', sums.pro, DAILY_TARGETS.protein, 'g', true);
+        updateMacroUI('carb', sums.carb, DAILY_TARGETS.carbs, 'g', false);
+        updateMacroUI('fat', sums.fat, DAILY_TARGETS.fat, 'g', false);
 
-        // 渲染今日已吃清單
         document.getElementById('logged-food-count').textContent = `${logs.length} 項`;
         const listEl = document.getElementById('logged-food-list');
 
         if (logs.length === 0) {
           listEl.innerHTML = `<div class="p-6 text-center rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-300 dark:border-slate-800 text-xs text-slate-400">
-            今日尚未紀錄飲食，點擊左側「一鍵加入本週餐點」即可快速累計！
+            今日尚未紀錄飲食，可使用上方「AI 拍照辨識」或點擊左側一鍵餐點快速累計！
           </div>`;
         } else {
-          listEl.innerHTML = logs.map((item) => `
-            <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.time || '')}</span>
-                  <p class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(item.name)}</p>
+          listEl.innerHTML = logs.map((item) => {
+            const sourceTag = item.source === 'ai'
+              ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 shrink-0">📸 AI估算</span>`
+              : '';
+            return `
+              <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(item.time || '')}</span>
+                    ${sourceTag}
+                    <p class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(item.name)}</p>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <strong class="text-slate-800 dark:text-slate-200">${item.calories} kcal</strong> ·
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">P:${item.protein}g</span> ·
+                    <span class="text-amber-600 dark:text-amber-400">C:${item.carbs || 0}g</span> ·
+                    <span class="text-sky-600 dark:text-sky-400">F:${item.fat || 0}g</span>
+                  </p>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  <strong class="text-slate-800 dark:text-slate-200">${item.calories} kcal</strong> ·
-                  <span class="text-emerald-600 dark:text-emerald-400 font-bold">P:${item.protein}g</span> ·
-                  <span class="text-amber-600 dark:text-amber-400">C:${item.carbs || 0}g</span> ·
-                  <span class="text-sky-600 dark:text-sky-400">F:${item.fat || 0}g</span>
-                </p>
+                <button type="button" data-del-food-id="${item.id}" class="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition shrink-0" title="刪除此餐點">
+                  ✕
+                </button>
               </div>
-              <button type="button" data-del-food-id="${item.id}" class="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition shrink-0" title="刪除此餐點">
-                ✕
-              </button>
-            </div>
-          `).join('');
+            `;
+          }).join('');
         }
 
-        // 蛋白質達標自動勾選今日習慣
-        if (sums.pro >= targets.protein - 3) {
+        if (sums.pro >= DAILY_TARGETS.protein - 3) {
           if (!state.habitsByDate[today]) state.habitsByDate[today] = {};
           if (!state.habitsByDate[today].protein) {
             state.habitsByDate[today].protein = true;
             saveState();
-            renderHabits();
           }
         }
       }
 
       function updateMacroUI(key, val, maxVal, unit, isMinGoal) {
         const valEl = document.getElementById(`nut-${key}-val`);
-        const maxEl = document.getElementById(`nut-${key}-max`);
         const remEl = document.getElementById(`nut-${key}-rem`);
         const barEl = document.getElementById(`nut-${key}-bar`);
 
@@ -1865,7 +2334,6 @@
         const pct = Math.min(100, Math.max(0, (cur / maxVal) * 100));
 
         valEl.textContent = cur.toLocaleString();
-        maxEl.textContent = `/ ${maxVal.toLocaleString()} ${unit}`;
         barEl.style.width = `${pct}%`;
 
         if (isMinGoal) {
@@ -1878,7 +2346,7 @@
           }
         } else {
           if (diff >= 0) {
-            remEl.textContent = `剩餘 ${diff}${unit}`;
+            remEl.textContent = `剩餘 ${diff.toLocaleString()}${unit}`;
             remEl.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
           } else {
             remEl.textContent = `超出 ${Math.abs(diff)}${unit}`;
@@ -1887,45 +2355,38 @@
         }
       }
 
-      function addFoodToToday(meal) {
+      function addFoodToToday(meal, source = 'quick') {
         const today = getTodayStr();
         if (!state.foodLogsByDate[today]) state.foodLogsByDate[today] = [];
         state.foodLogsByDate[today].unshift({
           id: 'food_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           time: new Date().toTimeString().slice(0, 5),
+          source,
           name: meal.name,
-          calories: Number(meal.calories) || 0,
-          protein: Number(meal.protein) || 0,
-          carbs: Number(meal.carbs) || 0,
-          fat: Number(meal.fat) || 0
+          calories: Math.round(Number(meal.calories) || 0),
+          protein: Math.round((Number(meal.protein) || 0) * 10) / 10,
+          carbs: Math.round((Number(meal.carbs) || 0) * 10) / 10,
+          fat: Math.round((Number(meal.fat) || 0) * 10) / 10
         });
         saveState();
         renderNutritionTab();
+        renderCoachTab();
         showToast(`已加入「${meal.name}」`);
       }
 
       function runMetabolicCalculator() {
-        const gender = document.getElementById('calc-gender').value;
-        const age = Number(document.getElementById('calc-age').value) || 22;
-        const height = Number(document.getElementById('calc-height').value) || 179.8;
         const weight = Number(document.getElementById('calc-weight').value) || 84.5;
-        const activity = Number(document.getElementById('calc-activity').value) || 1.45;
-
-        const bmr = Math.round(10 * weight + 6.25 * height - 5 * age + (gender === 'male' ? 5 : -161));
+        const activity = Number(document.getElementById('calc-activity').value) || 1.52;
+        // 固定個人基準：22歲男性、179.8 cm
+        const bmr = Math.round(10 * weight + 6.25 * 179.8 - 5 * 22 + 5);
         const tdee = Math.round(bmr * activity);
-        const deficitCal = Math.max(1500, tdee - 650);
-        const recPro = Math.round(weight * 1.75);
 
         document.getElementById('calc-res-bmr').textContent = bmr.toLocaleString();
         document.getElementById('calc-res-tdee').textContent = tdee.toLocaleString();
-        document.getElementById('calc-res-target').textContent = deficitCal.toLocaleString();
-        document.getElementById('calc-res-pro-hint').textContent = `建議蛋白質 ~${recPro}g`;
-
-        return { calories: deficitCal, protein: recPro, weight };
       }
 
       // =========================================================
-      // 8. TAB 3 渲染：體重 SVG 折線圖與體態對比牆
+      // 9. TAB 3 渲染：體重 SVG 折線圖與體態對比牆
       // =========================================================
       function renderWeightSvgChart() {
         const svg = document.getElementById('weight-trend-svg');
@@ -1972,7 +2433,6 @@
           `;
         }
 
-        // 78.0 kg 綠色目標虛線
         const targetY = getY(TARGET_WEIGHT);
         out += `
           <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#10b981" stroke-width="2" stroke-dasharray="6,5" />
@@ -2068,6 +2528,7 @@
             <div class="relative aspect-[4/5] bg-slate-950 overflow-hidden">
               <img src="${rec.imageUrl}" alt="${escapeHtml(label)}" class="w-full h-full object-cover" />
               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[11px] font-black ${pillCls}">${escapeHtml(label)}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950/80 text-white">${escapeHtml(rec.angle || '正面')}</span>
               <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-2.5">
                 <p class="text-sm font-black text-white">${Number(rec.weight).toFixed(1)} kg</p>
                 <p class="text-[11px] text-slate-300">${escapeHtml(rec.date)}</p>
@@ -2085,6 +2546,7 @@
             <div>
               <div class="aspect-[4/3] bg-slate-900 overflow-hidden relative">
                 <img src="${rec.imageUrl}" alt="體態紀錄 ${escapeHtml(rec.date)}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-slate-950/80 text-white text-[11px] font-bold">${escapeHtml(rec.angle || '正面')}</span>
                 <button type="button" data-del-physique-id="${rec.id}" class="absolute top-2.5 right-2.5 p-2 rounded-xl bg-slate-950/80 hover:bg-rose-600 text-white transition" title="刪除此紀錄">
                   ✕
                 </button>
@@ -2102,14 +2564,13 @@
       }
 
       // =========================================================
-      // 9. TAB 4 渲染：本週課表、食譜與每週無痛更新中心
+      // 10. TAB 4 渲染：週課表庫、休息倒數器與 JSON 更新中心
       // =========================================================
       function renderWeeklyTab() {
         const activeWeek = getActiveWeek();
         document.getElementById('header-week-label').textContent = `${activeWeek.title}課表`;
         document.getElementById('weekly-theme-subtitle').textContent = activeWeek.subtitle;
 
-        // 渲染週次選擇分頁按鈕 (第 1 週 ~ 第 4 週 + 自訂週次)
         const tabsContainer = document.getElementById('week-selector-tabs');
         tabsContainer.innerHTML = state.weeks.map((wk, idx) => {
           const isCurrent = idx === state.activeWeekIndex;
@@ -2125,7 +2586,6 @@
           `;
         }).join('');
 
-        // 渲染本週 3 款微波備餐便當卡片
         const bentosGrid = document.getElementById('weekly-bentos-grid');
         bentosGrid.innerHTML = activeWeek.bentos.map((b, idx) => `
           <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
@@ -2148,7 +2608,6 @@
           </div>
         `).join('');
 
-        // 渲染 Day A & Day B 護腰重訓課表
         document.getElementById('workout-day-a-title').textContent = activeWeek.dayA.title;
         document.getElementById('workout-day-b-title').textContent = activeWeek.dayB.title;
 
@@ -2194,21 +2653,16 @@
         }).join('');
       }
 
-      /**
-       * 產生給 Gemini 的下週課表 JSON 索取指令並一鍵複製
-       */
       function copyGeminiWeeklyPrompt() {
         const latestW = getLatestWeightEntry().weight;
         const nextWeekNum = state.weeks.length + 1;
-        const calTarget = state.dailyTargets.calories;
-        const proTarget = state.dailyTargets.protein;
 
         const promptText = `請幫我設計「FitTrack 78 專屬減脂中心」的【第 ${nextWeekNum} 週】食譜與重訓菜單！
 
-【我的最新身體與作息條件】
-- 22歲男性，身高 179.8 cm，目前最新體重：${latestW} kg，最終目標：78.0 kg。
-- 每日減脂目標：${calTarget} kcal、蛋白質 ${proTarget} g。
-- 飲食需求：請設計 3 款適合週末批次備料、冷藏後只需「微波 2 分半復熱」的高蛋白便當（每份約 550–620 kcal、蛋白質 45–49g）。嚴禁使用復熱會變黃出水的葉菜類（如小白菜、菠菜），請多用綠花椰菜、玉米筍、菇類、毛豆、櫛瓜、南瓜或地瓜搭配雞腿排、雞胸、豬里肌、牛板腱或魚片。
+【我的固定個人條件】
+- 22歲男性，身高 179.8 cm，初始 84.5 kg，目前最新體重：${latestW} kg，最終目標：78.0 kg。
+- 每日減脂配額：2,000 kcal、蛋白質 148 g、碳水 220 g、脂肪 58 g。
+- 飲食需求：請設計 3 款適合週末批次備料、冷藏後只需「微波 2 分半復熱」的高蛋白便當（每份約 550–615 kcal、蛋白質 45–49g）。嚴禁使用復熱會變黃出水的葉菜類（如小白菜、菠菜），請使用綠花椰菜、毛豆、杏鮑菇/鴻喜菇、櫛瓜、馬鈴薯或地瓜搭配去皮雞腿排、雞胸、豬里肌、牛板腱或鮭魚/鯛魚片。
 - 訓練需求：每週去健身房 2 次（Day A 上半身線條＋核心抗痛；Day B 下肢肌耐力 15 下/組休 45–60 秒＋球場穩定）。我有下背酸痛與膝蓋、肩膀舊傷史，請「嚴格避開」槓鈴深蹲、傳統硬舉、槓鈴划船與大重量過頭推舉，全面採用胸靠式或椅背支撐器械、啞鈴/滑輪側平舉，以及死蟲式/棒式/農夫走路等護腰核心動作。
 
 【輸出格式要求】
@@ -2219,32 +2673,32 @@
   "subtitle": "本週訓練與飲食主題（約15字）",
   "bentos": [
     {
-      "tag": "便當 1｜特色標籤",
+      "tag": "微波便當 A｜特色標籤",
       "name": "便當名稱",
       "calories": 590,
       "protein": 46,
-      "carbs": 60,
-      "fat": 15,
-      "ingredients": "詳細食材與克數",
-      "prepTip": "備料與微波復熱不乾柴秘訣"
-    },
-    {
-      "tag": "便當 2｜特色標籤",
-      "name": "便當名稱",
-      "calories": 600,
-      "protein": 48,
-      "carbs": 62,
+      "carbs": 58,
       "fat": 16,
       "ingredients": "詳細食材與克數",
       "prepTip": "備料與微波復熱不乾柴秘訣"
     },
     {
-      "tag": "便當 3｜特色標籤",
+      "tag": "微波便當 B｜特色標籤",
+      "name": "便當名稱",
+      "calories": 605,
+      "protein": 48,
+      "carbs": 60,
+      "fat": 16,
+      "ingredients": "詳細食材與克數",
+      "prepTip": "備料與微波復熱不乾柴秘訣"
+    },
+    {
+      "tag": "微波便當 C｜特色標籤",
       "name": "便當名稱",
       "calories": 570,
       "protein": 45,
-      "carbs": 60,
-      "fat": 13,
+      "carbs": 58,
+      "fat": 14,
       "ingredients": "詳細食材與克數",
       "prepTip": "備料與微波復熱不乾柴秘訣"
     }
@@ -2281,9 +2735,6 @@
         }
       }
 
-      /**
-       * 解析並驗證使用者貼上的週課表 JSON，套用至 localStorage
-       */
       function parseAndApplyWeeklyJson(mode = 'append') {
         const rawInput = document.getElementById('import-week-json-input').value.trim();
         if (!rawInput) {
@@ -2292,14 +2743,12 @@
         }
 
         try {
-          // 自動剝除 ```json 與 ``` 標記
           let cleaned = rawInput
             .replace(/^```json\s*/i, '')
             .replace(/^```\s*/i, '')
             .replace(/```\s*$/i, '')
             .trim();
 
-          // 擷取第一個 { 到最後一個 } 之間的內容以防前後有多餘對話文字
           const firstBrace = cleaned.indexOf('{');
           const lastBrace = cleaned.lastIndexOf('}');
           if (firstBrace !== -1 && lastBrace !== -1) {
@@ -2307,14 +2756,11 @@
           }
 
           const parsed = JSON.parse(cleaned);
-
           if (!Array.isArray(parsed.bentos) || parsed.bentos.length === 0 || !parsed.dayA || !parsed.dayB) {
             throw new Error('JSON 缺少 bentos、dayA 或 dayB 欄位');
           }
 
-          const newWeekNum = mode === 'overwrite'
-            ? getActiveWeek().weekNumber
-            : state.weeks.length + 1;
+          const newWeekNum = mode === 'overwrite' ? getActiveWeek().weekNumber : state.weeks.length + 1;
 
           const normalizedWeek = {
             weekNumber: newWeekNum,
@@ -2322,11 +2768,11 @@
             subtitle: parsed.subtitle ? String(parsed.subtitle).trim() : '自訂更新減脂與護腰訓練週期',
             bentos: parsed.bentos.map((b, i) => ({
               id: `custom_w${newWeekNum}_b${i + 1}_${Date.now()}`,
-              tag: b.tag || `便當 ${i + 1}`,
+              tag: b.tag || `微波便當 ${i + 1}`,
               name: b.name || `高蛋白備餐便當 ${i + 1}`,
-              calories: Number(b.calories) || 580,
-              protein: Number(b.protein) || 45,
-              carbs: Number(b.carbs) || 60,
+              calories: Number(b.calories) || 585,
+              protein: Number(b.protein) || 46,
+              carbs: Number(b.carbs) || 58,
               fat: Number(b.fat) || 15,
               ingredients: b.ingredients || '優質肉類、耐放根莖瓜果蔬菜、全穀雜糧',
               prepTip: b.prepTip || '冷藏保存，食用前微波 2 分半復熱即可。'
@@ -2365,17 +2811,17 @@
           renderAll();
           showToast(`成功套用「${normalizedWeek.title}」！已同步更新食譜與一鍵餐點`);
         } catch (err) {
-          showToast(`JSON 格式解析失敗：${err.message}，請確認貼上完整大括號內容`, 'error');
+          showToast(`JSON 格式解析失敗：${err.message}`, 'error');
         }
       }
 
       // =========================================================
-      // 10. 休息倒數計時器 (SVG Progress Ring + Web Audio Beep)
+      // 11. 休息倒數計時器 & 備份/設定 Modal 管理
       // =========================================================
       let restTotalSec = 60;
       let restLeftSec = 60;
       let restTimerId = null;
-      const RING_CIRCUMFERENCE = 125.66; // 2 * Math.PI * 20
+      const RING_CIRCUMFERENCE = 125.66;
 
       function renderTimerUI() {
         const mins = String(Math.floor(restLeftSec / 60)).padStart(2, '0');
@@ -2385,8 +2831,7 @@
 
         textEl.textContent = `${mins}:${secs}`;
         const ratio = restTotalSec > 0 ? restLeftSec / restTotalSec : 0;
-        const offset = RING_CIRCUMFERENCE * (1 - ratio);
-        circleEl.style.strokeDashoffset = offset.toFixed(2);
+        circleEl.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
 
         if (restLeftSec <= 10 && restLeftSec > 0) {
           textEl.classList.add('text-rose-500');
@@ -2407,16 +2852,14 @@
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(784, ctx.currentTime); // G5
+          osc.frequency.setValueAtTime(784, ctx.currentTime);
           gain.gain.setValueAtTime(0.14, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
           osc.stop(ctx.currentTime + 0.5);
-        } catch (e) {
-          // 忽略瀏覽器音訊限制
-        }
+        } catch (e) {}
       }
 
       function stopRestTimer() {
@@ -2427,23 +2870,80 @@
         document.getElementById('btn-timer-start').textContent = '開始';
       }
 
+      function openSettingsModal(focusApiInput = false) {
+        const modal = document.getElementById('backup-modal');
+        const hasKey = Boolean(getEffectiveApiKey());
+        document.getElementById('input-gemini-api-key').value = state.geminiApiKey || '';
+        document.getElementById('modal-api-status').textContent = hasKey ? '已設定 API Key ✓' : '尚未設定';
+        document.getElementById('modal-api-status').className = hasKey
+          ? 'text-[11px] font-bold text-emerald-500'
+          : 'text-[11px] font-bold text-amber-500';
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        if (focusApiInput) {
+          setTimeout(() => document.getElementById('input-gemini-api-key').focus(), 100);
+        }
+      }
+
       // =========================================================
-      // 11. 事件綁定與全畫面渲染啟動
+      // 12. 事件綁定與全畫面渲染
       // =========================================================
       function bindAllEvents() {
-        // 深淺主題切換
         document.getElementById('btn-theme-toggle').addEventListener('click', () => {
           applyTheme(state.theme === 'dark' ? 'light' : 'dark');
         });
 
-        // Header 週次徽章點擊跳至第 4 分頁
-        document.getElementById('header-week-badge').addEventListener('click', () => {
-          switchTab('weekly');
+        document.getElementById('header-week-badge').addEventListener('click', () => switchTab('weekly'));
+
+        document.getElementById('btn-jump-ai-camera').addEventListener('click', () => {
+          switchTab('nutrition');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // 桌面版與手機版分頁切換
         document.querySelectorAll('.desktop-tab-btn, .mobile-tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // 步數 +1,000 與手動設定
+        document.getElementById('btn-add-1000-steps').addEventListener('click', () => {
+          const today = getTodayStr();
+          const next = Number(state.stepsByDate[today] || 0) + 1000;
+          state.stepsByDate[today] = next;
+          if (next >= 7500) {
+            if (!state.habitsByDate[today]) state.habitsByDate[today] = {};
+            state.habitsByDate[today].steps = true;
+          }
+          saveState();
+          renderCoachTab();
+          showToast(`今日步數已更新為 ${next.toLocaleString()} 步`);
+        });
+
+        const stepsModal = document.getElementById('steps-modal');
+        document.getElementById('btn-edit-steps').addEventListener('click', () => {
+          document.getElementById('input-manual-steps').value = state.stepsByDate[getTodayStr()] || 0;
+          stepsModal.classList.remove('hidden');
+          stepsModal.classList.add('flex');
+        });
+        document.getElementById('btn-close-steps-modal').addEventListener('click', () => {
+          stepsModal.classList.add('hidden');
+          stepsModal.classList.remove('flex');
+        });
+        document.getElementById('steps-modal-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = Math.max(0, Math.round(Number(document.getElementById('input-manual-steps').value) || 0));
+          const today = getTodayStr();
+          state.stepsByDate[today] = val;
+          if (val >= 7500) {
+            if (!state.habitsByDate[today]) state.habitsByDate[today] = {};
+            state.habitsByDate[today].steps = true;
+          }
+          saveState();
+          renderCoachTab();
+          stepsModal.classList.add('hidden');
+          stepsModal.classList.remove('flex');
+          showToast(`今日步數已儲存為 ${val.toLocaleString()} 步`);
         });
 
         // 5 種行程模式切換
@@ -2467,22 +2967,66 @@
           });
         });
 
-        // AI 教練即時微調按鈕
+        // AI 教練即時微調建議
         document.getElementById('btn-ai-coach').addEventListener('click', requestAICoachAdvice);
 
-        // 一鍵加入本週餐點
+        // ★ AI 拍照／選圖辨識食物營養事件
+        document.getElementById('input-food-camera').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handleFoodImageSelected(e.target.files[0]);
+        });
+        document.getElementById('input-food-gallery').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handleFoodImageSelected(e.target.files[0]);
+        });
+        document.getElementById('btn-clear-food-photo').addEventListener('click', clearPendingFoodPhoto);
+        document.getElementById('btn-analyze-food-photo').addEventListener('click', analyzeFoodPhotoWithGemini);
+
+        document.getElementById('btn-toggle-inline-key').addEventListener('click', () => {
+          const box = document.getElementById('inline-api-key-box');
+          box.classList.toggle('hidden');
+          if (!box.classList.contains('hidden')) {
+            document.getElementById('inline-api-key-input').value = state.geminiApiKey || '';
+            document.getElementById('inline-api-key-input').focus();
+          }
+        });
+
+        document.getElementById('btn-save-inline-key').addEventListener('click', () => {
+          const val = document.getElementById('inline-api-key-input').value.trim();
+          if (!val) {
+            showToast('請貼上有效的 Gemini API Key', 'warning');
+            return;
+          }
+          state.geminiApiKey = val;
+          saveState();
+          document.getElementById('inline-api-key-box').classList.add('hidden');
+          renderNutritionTab();
+          showToast('Gemini API Key 已儲存至本機！現在可直接點擊分析照片');
+        });
+
+        document.getElementById('btn-commit-ai-food').addEventListener('click', () => {
+          const name = document.getElementById('res-ai-food-name').value.trim() || 'AI 辨識餐點';
+          const calories = Number(document.getElementById('res-ai-cal').value) || 0;
+          const protein = Number(document.getElementById('res-ai-pro').value) || 0;
+          const carbs = Number(document.getElementById('res-ai-carb').value) || 0;
+          const fat = Number(document.getElementById('res-ai-fat').value) || 0;
+
+          addFoodToToday({ name, calories, protein, carbs, fat }, 'ai');
+          clearPendingFoodPhoto();
+          document.getElementById('input-food-ai-note').value = '';
+        });
+
+        // 7 組專屬一鍵快速餐點
         document.getElementById('quick-add-meals-grid').addEventListener('click', (e) => {
           const btn = e.target.closest('.quick-meal-btn');
           if (!btn) return;
           try {
             const meal = JSON.parse(btn.dataset.mealJson);
-            addFoodToToday(meal);
+            addFoodToToday(meal, 'quick');
           } catch (err) {
             showToast('加入餐點失敗', 'error');
           }
         });
 
-        // 自訂新增食物表單
+        // 手動新增單品
         document.getElementById('custom-food-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('input-food-name').value.trim();
@@ -2492,7 +3036,7 @@
           const fat = Number(document.getElementById('input-food-fat').value) || 0;
           if (!name) return;
 
-          addFoodToToday({ name, calories, protein, carbs, fat });
+          addFoodToToday({ name, calories, protein, carbs, fat }, 'manual');
           e.target.reset();
         });
 
@@ -2505,11 +3049,12 @@
             state.foodLogsByDate[today] = state.foodLogsByDate[today].filter((item) => item.id !== delBtn.dataset.delFoodId);
             saveState();
             renderNutritionTab();
+            renderCoachTab();
             showToast('已刪除該筆餐點', 'warning');
           }
         });
 
-        // 重置今日飲食紀錄（雙擊確認，不使用 confirm）
+        // 重置今日飲食紀錄（雙擊確認）
         const resetFoodBtn = document.getElementById('btn-reset-today-food');
         let resetFoodConfirm = false;
         resetFoodBtn.addEventListener('click', () => {
@@ -2529,23 +3074,14 @@
             state.foodLogsByDate[getTodayStr()] = [];
             saveState();
             renderNutritionTab();
+            renderCoachTab();
             showToast('已清空今日飲食紀錄', 'warning');
           }
         });
 
-        // 互動式 BMR/TDEE 計算機監聽
-        ['calc-gender', 'calc-age', 'calc-height', 'calc-weight', 'calc-activity'].forEach((id) => {
+        // 互動式 BMR/TDEE 參考計算機
+        ['calc-weight', 'calc-activity'].forEach((id) => {
           document.getElementById(id).addEventListener('input', runMetabolicCalculator);
-        });
-
-        document.getElementById('btn-apply-calc-targets').addEventListener('click', () => {
-          const res = runMetabolicCalculator();
-          state.dailyTargets.calories = res.calories;
-          state.dailyTargets.protein = res.protein;
-          state.dailyTargets.carbs = Math.round((res.calories - res.protein * 4 - 55 * 9) / 4);
-          saveState();
-          renderNutritionTab();
-          showToast(`已更新每日目標為 ${res.calories} kcal / 蛋白質 ${res.protein}g！`);
         });
 
         // 新增空腹體重
@@ -2572,7 +3108,6 @@
           showToast(`已儲存 ${date} 空腹體重：${weight.toFixed(1)} kg`);
         });
 
-        // 刪除體重紀錄
         document.getElementById('weight-history-list').addEventListener('click', (e) => {
           const delBtn = e.target.closest('[data-del-weight-id]');
           if (!delBtn) return;
@@ -2582,11 +3117,12 @@
           showToast('已刪除該筆體重紀錄', 'warning');
         });
 
-        // 體態照片上傳（Canvas 自動壓縮）
+        // 體態照片上傳 (max 600px, JPEG 0.7)
         document.getElementById('physique-upload-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const fileInput = document.getElementById('input-physique-file');
           const file = fileInput.files && fileInput.files[0];
+          const angle = document.getElementById('input-physique-angle').value;
           const date = document.getElementById('input-physique-date').value;
           const weight = parseFloat(document.getElementById('input-physique-weight').value);
           const note = document.getElementById('input-physique-note').value.trim();
@@ -2598,32 +3134,31 @@
 
           try {
             showToast('正在壓縮處理照片...');
-            const compressedDataUrl = await compressUploadedImage(file, 600, 0.7);
+            const compressed = await compressImageFile(file, 600, 0.7);
 
-            // 若目前只有預設 demo 圖，首次上傳真實照片時自動清除 demo 卡片
             if (state.physiqueRecords.every((r) => r.id.startsWith('p_init_'))) {
               state.physiqueRecords = [];
             }
 
             state.physiqueRecords.push({
               id: 'p_' + Date.now(),
+              angle,
               date,
               weight,
               note,
-              imageUrl: compressedDataUrl
+              imageUrl: compressed.dataUrl
             });
 
             saveState();
             renderPhysiqueWall();
             e.target.reset();
             document.getElementById('input-physique-date').value = getTodayStr();
-            showToast('體態照片已壓縮儲存並更新對比牆！');
+            showToast('體態照片已壓縮儲存至手機本機對比牆！');
           } catch (err) {
             showToast('照片壓縮失敗，請更換圖片再試', 'error');
           }
         });
 
-        // 刪除體態照片
         document.getElementById('physique-timeline-gallery').addEventListener('click', (e) => {
           const delBtn = e.target.closest('[data-del-physique-id]');
           if (!delBtn) return;
@@ -2633,9 +3168,8 @@
           showToast('已刪除該體態紀錄', 'warning');
         });
 
-        // Tab 4 互動事件委派（週次切換、便當一鍵加入、組數打勾、計時器）
+        // Tab 4 互動事件
         document.getElementById('tab-weekly').addEventListener('click', (e) => {
-          // 切換週次
           const wkBtn = e.target.closest('.week-select-btn');
           if (wkBtn) {
             state.activeWeekIndex = Number(wkBtn.dataset.weekIdx) || 0;
@@ -2645,7 +3179,6 @@
             return;
           }
 
-          // 從食譜卡片直接加入今日飲食
           const bentoBtn = e.target.closest('.btn-log-bento-direct');
           if (bentoBtn) {
             const idx = Number(bentoBtn.dataset.bentoIdx);
@@ -2655,14 +3188,13 @@
                 name: bento.name,
                 calories: bento.calories,
                 protein: bento.protein,
-                carbs: bento.carbs || 60,
+                carbs: bento.carbs || 58,
                 fat: bento.fat || 15
-              });
+              }, 'quick');
             }
             return;
           }
 
-          // 訓練組數打勾
           const setBtn = e.target.closest('.set-check-btn');
           if (setBtn) {
             const key = setBtn.dataset.setKey;
@@ -2672,7 +3204,6 @@
             return;
           }
 
-          // 重置 Day A 或 Day B 打勾
           const clearDayBtn = e.target.closest('.btn-clear-workout');
           if (clearDayBtn) {
             const prefix = `wk${state.activeWeekIndex}_${clearDayBtn.dataset.resetDay}`;
@@ -2685,7 +3216,7 @@
           }
         });
 
-        // 休息倒數計時器按鈕
+        // 休息倒數計時器
         document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             stopRestTimer();
@@ -2725,10 +3256,8 @@
           renderTimerUI();
         });
 
-        // 每週更新中心：複製 Gemini 指令
         document.getElementById('btn-copy-gemini-prompt').addEventListener('click', copyGeminiWeeklyPrompt);
 
-        // 填入 JSON 格式範例
         document.getElementById('btn-paste-sample-json').addEventListener('click', () => {
           const nextNum = state.weeks.length + 1;
           const sampleObj = {
@@ -2736,33 +3265,33 @@
             subtitle: '自訂更新：高蛋白地中海風味與肩背耐力',
             bentos: [
               {
-                tag: '便當 1｜地中海香料',
+                tag: '微波便當 A｜地中海香料',
                 name: '迷迭香烤去皮雞腿櫛瓜飯盒',
                 calories: 585,
                 protein: 46,
-                carbs: 60,
+                carbs: 58,
                 fat: 16,
                 ingredients: '去皮雞腿排 200g、櫛瓜厚片、綠花椰菜、紫米白飯 150g',
                 prepTip: '迷迭香與蒜粉醃漬烤熟，微波 2 分半香氣十足且軟嫩。'
               },
               {
-                tag: '便當 2｜高蛋白海鮮',
+                tag: '微波便當 B｜高蛋白海鮮',
                 name: '薑絲清蒸鱸魚毛豆地瓜盒',
                 calories: 560,
                 protein: 45,
-                carbs: 62,
+                carbs: 60,
                 fat: 12,
-                ingredients: '七星鱸魚菲力 210g、冷凍熟毛豆仁半碗、玉米筍、冰心地瓜 150g',
+                ingredients: '七星鱸魚菲力 210g、冷凍熟毛豆仁半碗、綠花椰菜、冰心地瓜 150g',
                 prepTip: '魚片鋪薑絲蒸熟分裝，微波復熱無腥味且極易消化。'
               },
               {
-                tag: '便當 3｜高鐵質瘦牛',
-                name: '番茄洋蔥燉牛腱杏鮑菇便當',
+                tag: '微波便當 C｜高鐵質瘦牛',
+                name: '番茄洋蔥燉牛板腱杏鮑菇便當',
                 calories: 605,
                 protein: 48,
-                carbs: 62,
+                carbs: 60,
                 fat: 16,
-                ingredients: '瘦牛腱 180g、牛番茄 2 顆、洋蔥、杏鮑菇、白飯 150g',
+                ingredients: '牛板腱 180g、牛番茄 2 顆、杏鮑菇、白飯 150g',
                 prepTip: '番茄茄紅素軟化牛肉纖維，復熱後肉質軟嫩好入口。'
               }
             ],
@@ -2788,19 +3317,15 @@
             }
           };
           document.getElementById('import-week-json-input').value = JSON.stringify(sampleObj, null, 2);
-          showToast('已填入標準週課表 JSON 範例，可直接點擊套用測試！');
+          showToast('已填入第 5 週標準 JSON 範例，可直接點擊套用測試！');
         });
 
-        // 匯入為新的一週 / 覆蓋目前週次
         document.getElementById('btn-import-new-week').addEventListener('click', () => parseAndApplyWeeklyJson('append'));
         document.getElementById('btn-overwrite-current-week').addEventListener('click', () => parseAndApplyWeeklyJson('overwrite'));
 
         // 備份/設定 Modal 控制
         const backupModal = document.getElementById('backup-modal');
-        document.getElementById('btn-open-backup').addEventListener('click', () => {
-          backupModal.classList.remove('hidden');
-          backupModal.classList.add('flex');
-        });
+        document.getElementById('btn-open-backup').addEventListener('click', () => openSettingsModal(false));
         document.getElementById('btn-close-backup').addEventListener('click', () => {
           backupModal.classList.add('hidden');
           backupModal.classList.remove('flex');
@@ -2812,10 +3337,62 @@
           }
         });
 
+        // 儲存與測試 Gemini API Key
+        document.getElementById('btn-save-api-key').addEventListener('click', () => {
+          const val = document.getElementById('input-gemini-api-key').value.trim();
+          state.geminiApiKey = val;
+          saveState();
+          renderNutritionTab();
+          openSettingsModal(false);
+          showToast(val ? 'Gemini API Key 已儲存至手機本機！' : '已清除個人 API Key');
+        });
+
+        document.getElementById('btn-clear-api-key').addEventListener('click', () => {
+          state.geminiApiKey = '';
+          document.getElementById('input-gemini-api-key').value = '';
+          saveState();
+          renderNutritionTab();
+          openSettingsModal(false);
+          showToast('已清除 API Key', 'warning');
+        });
+
+        document.getElementById('btn-test-api-key').addEventListener('click', async () => {
+          const key = document.getElementById('input-gemini-api-key').value.trim() || getEffectiveApiKey();
+          if (!key) {
+            showToast('請先輸入 Gemini API Key 再進行測試', 'warning');
+            return;
+          }
+          const testBtn = document.getElementById('btn-test-api-key');
+          testBtn.textContent = '⏳ 正在測試連線...';
+          try {
+            await callGeminiWithRetry('gemini-2.5-flash', {
+              contents: [{ parts: [{ text: '回覆「OK」兩個字即可' }] }]
+            }, key, 1);
+            state.geminiApiKey = key;
+            saveState();
+            renderNutritionTab();
+            openSettingsModal(false);
+            showToast('🎉 Gemini API Key 連線成功！AI 拍照估算已可正常使用');
+          } catch (err) {
+            showToast(`連線測試失敗：${err.message}`, 'error');
+          } finally {
+            testBtn.textContent = '⚡ 測試 API 連線狀態';
+          }
+        });
+
+        // 複製 iOS 捷徑 URL 範例
+        document.getElementById('btn-copy-shortcut-url').addEventListener('click', () => {
+          const sampleUrl = 'https://tainai0115.github.io/fittrack_tainai/?steps=8500&weight=83.8';
+          if (copyTextSafely(sampleUrl)) {
+            showToast('已複製 iOS 捷徑同步網址範例！');
+          }
+        });
+
         // 匯出 JSON 備份檔
         document.getElementById('btn-export-backup').addEventListener('click', () => {
           try {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const exportPayload = { ...state, geminiApiKey: '' };
+            const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2826,7 +3403,7 @@
             URL.revokeObjectURL(url);
             showToast('已匯出完整 JSON 備份檔！');
           } catch (err) {
-            showToast('匯出失敗，請稍後再試', 'error');
+            showToast('備份檔匯出失敗', 'error');
           }
         });
 
@@ -2838,17 +3415,20 @@
           reader.onload = (ev) => {
             try {
               const imported = JSON.parse(ev.target.result);
-              if (!imported || !Array.isArray(imported.weights)) {
-                throw new Error('備份檔格式不正確');
+              if (!imported || typeof imported !== 'object' || !Array.isArray(imported.weights)) {
+                throw new Error('備份檔格式不符');
               }
-              state = { ...createInitialState(), ...imported };
+              const preservedKey = state.geminiApiKey || '';
+              state = { ...createInitialState(), ...imported, geminiApiKey: imported.geminiApiKey || preservedKey };
               saveState();
               renderAll();
               backupModal.classList.add('hidden');
               backupModal.classList.remove('flex');
-              showToast('已成功還原所有體重、照片與課表紀錄！');
+              showToast('成功從備份檔還原所有體重、體態與課表紀錄！');
             } catch (err) {
               showToast(`還原失敗：${err.message}`, 'error');
+            } finally {
+              e.target.value = '';
             }
           };
           reader.readAsText(file);
@@ -2868,29 +3448,22 @@
           } else {
             factoryConfirm = false;
             factoryBtn.textContent = '重置系統';
-            localStorage.removeItem(STORAGE_KEY);
+            const preservedKey = state.geminiApiKey || '';
             state = createInitialState();
+            state.geminiApiKey = preservedKey;
             saveState();
             renderAll();
             backupModal.classList.add('hidden');
             backupModal.classList.remove('flex');
-            showToast('已恢復為初始 4 週課表與預設範例！');
+            showToast('已重置為 84.5 kg 初始基準與 4 週課表', 'warning');
           }
         });
       }
 
       function renderAll() {
-        applyTheme(state.theme || 'dark');
-        const today = getTodayStr();
-        document.getElementById('input-weight-date').value = today;
-        document.getElementById('input-physique-date').value = today;
-
-        const latestW = getLatestWeightEntry().weight;
-        document.getElementById('calc-weight').value = latestW;
-
+        applyTheme(state.theme);
         renderCoachTab();
         renderNutritionTab();
-        runMetabolicCalculator();
         renderWeightSvgChart();
         renderWeightHistory();
         renderPhysiqueWall();
@@ -2899,10 +3472,27 @@
         switchTab(state.activeTab || 'coach');
       }
 
-      window.addEventListener('DOMContentLoaded', () => {
+      function initApp() {
+        const today = getTodayStr();
+        document.getElementById('input-weight-date').value = today;
+        document.getElementById('input-physique-date').value = today;
+
+        // 處理 iOS 捷徑 ?steps= & ?weight= 自動同步
+        processUrlQuerySync();
+
+        const latestW = getLatestWeightEntry().weight;
+        document.getElementById('calc-weight').value = latestW;
+        runMetabolicCalculator();
+
         bindAllEvents();
         renderAll();
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
